@@ -1,0 +1,3116 @@
+{
+  "main": {
+    "day_id": "test-0002/standard",
+    "policies": {
+      "idle": [
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        }
+      ],
+      "lambda_positive_reserve_off": [
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 1.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": 0.5,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 4.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ],
+      "lambda_positive_reserve_on": [
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 0.5,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": 0.5,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 4.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.5
+        }
+      ],
+      "lambda_zero_reserve_off": [
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 0.5,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.0
+        },
+        {
+          "action_kwh": 0.5,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ],
+      "lambda_zero_reserve_on": [
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 0.5,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 5.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 4.0
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": 1.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 2.0
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ],
+      "perfect_foresight": [
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 1.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 4.0
+        },
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 1.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ],
+      "reserve_rule": [
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 1.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 4.0
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 2.0
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ],
+      "tariff": [
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": 1.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 6.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 5.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 4.0
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 2.0
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ]
+    }
+  },
+  "small_battery": {
+    "day_id": "test-0002/standard",
+    "policies": {
+      "idle": [
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 1.5
+        }
+      ],
+      "lambda_positive_reserve_off": [
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 2.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 2.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 1.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ],
+      "lambda_positive_reserve_on": [
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 2.0
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.5
+        }
+      ],
+      "lambda_zero_reserve_off": [
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": 0.5,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.0
+        },
+        {
+          "action_kwh": 0.5,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ],
+      "lambda_zero_reserve_on": [
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.0
+        },
+        {
+          "action_kwh": 0.5,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": 1.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ],
+      "perfect_foresight": [
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ],
+      "reserve_rule": [
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -2.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ],
+      "tariff": [
+        {
+          "action_kwh": 2.0,
+          "alert": "not_applicable",
+          "hour": 0,
+          "load_kwh": 0.41381593186333343,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 1,
+          "load_kwh": 0.26788999830897203,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 2,
+          "load_kwh": 0.36550105591050414,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 3,
+          "load_kwh": 0.3567964998118952,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 4,
+          "load_kwh": 0.5516307281983683,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 5,
+          "load_kwh": 0.6810400170988659,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 6,
+          "load_kwh": 0.838460092584436,
+          "price_per_kwh": 0.12,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 7,
+          "load_kwh": 1.3448869550823386,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 8,
+          "load_kwh": 1.086426431993588,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 9,
+          "load_kwh": 0.8821198501336455,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 10,
+          "load_kwh": 0.7877874162367811,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 11,
+          "load_kwh": 0.6380613095472862,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 12,
+          "load_kwh": 0.799956517225855,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 13,
+          "load_kwh": 0.6939277379933909,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 14,
+          "load_kwh": 0.7779033194045488,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 15,
+          "load_kwh": 1.0176632517320068,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 3.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 16,
+          "load_kwh": 1.3454992672051154,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 2.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "alert",
+          "hour": 17,
+          "load_kwh": 1.6880730342256431,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 1.5
+        },
+        {
+          "action_kwh": -1.0,
+          "alert": "not_applicable",
+          "hour": 18,
+          "load_kwh": 2.98030969999042,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.5
+        },
+        {
+          "action_kwh": -0.5,
+          "alert": "not_applicable",
+          "hour": 19,
+          "load_kwh": 2.9280888195766193,
+          "price_per_kwh": 0.6,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 20,
+          "load_kwh": 1.4160392934674981,
+          "price_per_kwh": 0.3,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 21,
+          "load_kwh": 1.154460040963209,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 22,
+          "load_kwh": 0.8162150832845174,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        },
+        {
+          "action_kwh": 0.0,
+          "alert": "not_applicable",
+          "hour": 23,
+          "load_kwh": 0.6589181959458079,
+          "price_per_kwh": 0.2,
+          "soc_after_kwh": 0.0
+        }
+      ]
+    }
+  }
+}

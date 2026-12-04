@@ -1,0 +1,15 @@
+__pycache__/
+results/checkpoints/
+results/*.tmp
+.venv/
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.log
+report/*.out
+report/*.synctex.gz
+report/icml2026.sty
+report/icml2026.bst
+report/fancyhdr.sty

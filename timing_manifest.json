@@ -1,0 +1,15 @@
+{
+  "base_days": 500,
+  "delay_probability": 0.5,
+  "delayed_hours": [
+    19,
+    20
+  ],
+  "ordinary_hours": [
+    18,
+    19
+  ],
+  "protocol": "paired-timing-v1",
+  "seed": 606,
+  "sha256": "c4a8a5f19cc8d7006346345b96323219828e6cb3d772128baa7fd35e12367c7c"
+}

@@ -1,0 +1,567 @@
+{
+  "battery": {
+    "3_5_kwh": {
+      "action_deltas_kwh": [
+        -2.0,
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "capacity_kwh": 3.5,
+      "charge_efficiency": 0.95,
+      "discharge_efficiency": 0.95,
+      "initial_soc_kwh": 3.0,
+      "max_charge_kw": 2.5,
+      "max_discharge_kw": 2.5,
+      "terminal_value_per_kwh": 0.2,
+      "wear_cost_per_kwh": 0.02
+    },
+    "6_kwh": {
+      "action_deltas_kwh": [
+        -2.0,
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "capacity_kwh": 6.0,
+      "charge_efficiency": 0.95,
+      "discharge_efficiency": 0.95,
+      "initial_soc_kwh": 3.0,
+      "max_charge_kw": 2.5,
+      "max_discharge_kw": 2.5,
+      "terminal_value_per_kwh": 0.2,
+      "wear_cost_per_kwh": 0.02
+    }
+  },
+  "cohorts": {
+    "stress/noisy_alert": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 0.865,
+          "reserve_adjusted_bill_mean": 4.850480623381221,
+          "reserve_vs_tariff_mean": -0.028174999999999974,
+          "reserve_vs_tariff_p90": -0.2071168322886594,
+          "tariff_adjusted_bill_mean": 4.8786556233812215,
+          "tariff_minus_oracle_operating_cost_mean": 0.06269999999999999
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.005,
+          "reserve_adjusted_bill_mean": 4.406145097065432,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.406145097065432,
+          "tariff_minus_oracle_operating_cost_mean": 0.0
+        }
+      },
+      "n_days": 200,
+      "small_minus_large_reserve_effect_mean": -0.028174999999999974
+    },
+    "stress/noisy_alert/normal": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 0.8066666666666666,
+          "reserve_adjusted_bill_mean": 4.583933042574661,
+          "reserve_vs_tariff_mean": 0.00651666666666667,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.577416375907995,
+          "tariff_minus_oracle_operating_cost_mean": 1.1842378929335004e-17
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.006666666666666667,
+          "reserve_adjusted_bill_mean": 4.208472516258872,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.208472516258872,
+          "tariff_minus_oracle_operating_cost_mean": 0.0
+        }
+      },
+      "n_days": 150,
+      "small_minus_large_reserve_effect_mean": 0.00651666666666667
+    },
+    "stress/noisy_alert/spike": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 1.04,
+          "reserve_adjusted_bill_mean": 5.6501233658009005,
+          "reserve_vs_tariff_mean": -0.1322499999999999,
+          "reserve_vs_tariff_p90": -0.18929645583732313,
+          "tariff_adjusted_bill_mean": 5.7823733658009004,
+          "tariff_minus_oracle_operating_cost_mean": 0.2507999999999999
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.0,
+          "reserve_adjusted_bill_mean": 4.999162839485112,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.999162839485112,
+          "tariff_minus_oracle_operating_cost_mean": 0.0
+        }
+      },
+      "n_days": 50,
+      "small_minus_large_reserve_effect_mean": -0.1322499999999999
+    },
+    "stress/standard": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 0.74,
+          "reserve_adjusted_bill_mean": 4.836530623381221,
+          "reserve_vs_tariff_mean": -0.04212499999999996,
+          "reserve_vs_tariff_p90": -0.23061295525685388,
+          "tariff_adjusted_bill_mean": 4.8786556233812215,
+          "tariff_minus_oracle_operating_cost_mean": 0.06269999999999999
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.01,
+          "reserve_adjusted_bill_mean": 4.406145097065432,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.406145097065432,
+          "tariff_minus_oracle_operating_cost_mean": 0.0
+        }
+      },
+      "n_days": 200,
+      "small_minus_large_reserve_effect_mean": -0.04212499999999996
+    },
+    "stress/standard/normal": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 0.4866666666666667,
+          "reserve_adjusted_bill_mean": 4.580249709241328,
+          "reserve_vs_tariff_mean": 0.002833333333333341,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.577416375907995,
+          "tariff_minus_oracle_operating_cost_mean": 1.1842378929335004e-17
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.006666666666666667,
+          "reserve_adjusted_bill_mean": 4.208472516258872,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.208472516258872,
+          "tariff_minus_oracle_operating_cost_mean": 0.0
+        }
+      },
+      "n_days": 150,
+      "small_minus_large_reserve_effect_mean": 0.002833333333333341
+    },
+    "stress/standard/spike": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 1.5,
+          "reserve_adjusted_bill_mean": 5.605373365800901,
+          "reserve_vs_tariff_mean": -0.17699999999999988,
+          "reserve_vs_tariff_p90": -0.3205497724597599,
+          "tariff_adjusted_bill_mean": 5.7823733658009004,
+          "tariff_minus_oracle_operating_cost_mean": 0.2507999999999999
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.02,
+          "reserve_adjusted_bill_mean": 4.999162839485112,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.999162839485112,
+          "tariff_minus_oracle_operating_cost_mean": 0.0
+        }
+      },
+      "n_days": 50,
+      "small_minus_large_reserve_effect_mean": -0.17699999999999988
+    },
+    "stress/strong_spike": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 0.74,
+          "reserve_adjusted_bill_mean": 4.998234802955369,
+          "reserve_vs_tariff_mean": -0.06456875,
+          "reserve_vs_tariff_p90": -0.30061734194183565,
+          "tariff_adjusted_bill_mean": 5.062803552955368,
+          "tariff_minus_oracle_operating_cost_mean": 0.09405000000000001
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.01,
+          "reserve_adjusted_bill_mean": 4.541130526639579,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.541130526639579,
+          "tariff_minus_oracle_operating_cost_mean": 8.881784197001253e-18
+        }
+      },
+      "n_days": 200,
+      "small_minus_large_reserve_effect_mean": -0.06456875
+    },
+    "stress/strong_spike/normal": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 0.4866666666666667,
+          "reserve_adjusted_bill_mean": 4.580249709241328,
+          "reserve_vs_tariff_mean": 0.002833333333333341,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.577416375907995,
+          "tariff_minus_oracle_operating_cost_mean": 1.1842378929335004e-17
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.006666666666666667,
+          "reserve_adjusted_bill_mean": 4.208472516258872,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.208472516258872,
+          "tariff_minus_oracle_operating_cost_mean": 0.0
+        }
+      },
+      "n_days": 150,
+      "small_minus_large_reserve_effect_mean": 0.002833333333333341
+    },
+    "stress/strong_spike/spike": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 1.5,
+          "reserve_adjusted_bill_mean": 6.25219008409749,
+          "reserve_vs_tariff_mean": -0.26677500000000004,
+          "reserve_vs_tariff_p90": -0.3824702035670917,
+          "tariff_adjusted_bill_mean": 6.51896508409749,
+          "tariff_minus_oracle_operating_cost_mean": 0.37620000000000003
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.02,
+          "reserve_adjusted_bill_mean": 5.539104557781701,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 5.539104557781701,
+          "tariff_minus_oracle_operating_cost_mean": 3.552713678800501e-17
+        }
+      },
+      "n_days": 50,
+      "small_minus_large_reserve_effect_mean": -0.26677500000000004
+    },
+    "test/all": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 0.774,
+          "reserve_adjusted_bill_mean": 4.836134109704834,
+          "reserve_vs_tariff_mean": -0.041005,
+          "reserve_vs_tariff_p90": -0.1520246898847768,
+          "tariff_adjusted_bill_mean": 4.877139109704834,
+          "tariff_minus_oracle_operating_cost_mean": 0.06013500000000001
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.01,
+          "reserve_adjusted_bill_mean": 4.414403583389045,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.414403583389045,
+          "tariff_minus_oracle_operating_cost_mean": 0.0005700000000000136
+        }
+      },
+      "n_days": 500,
+      "small_minus_large_reserve_effect_mean": -0.041005
+    },
+    "test/false_alarm": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 2.03125,
+          "reserve_adjusted_bill_mean": 4.6100879052781805,
+          "reserve_vs_tariff_mean": 0.015052083333333263,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.595035821944847,
+          "tariff_minus_oracle_operating_cost_mean": 4.625929269271486e-17
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.03125,
+          "reserve_adjusted_bill_mean": 4.228429462295724,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.228429462295724,
+          "tariff_minus_oracle_operating_cost_mean": 3.700743415417188e-17
+        }
+      },
+      "n_days": 96,
+      "small_minus_large_reserve_effect_mean": 0.015052083333333263
+    },
+    "test/joint_spike": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 1.4444444444444444,
+          "reserve_adjusted_bill_mean": 6.182218670626103,
+          "reserve_vs_tariff_mean": -0.30874999999999986,
+          "reserve_vs_tariff_p90": -0.14745129745156138,
+          "tariff_adjusted_bill_mean": 6.490968670626103,
+          "tariff_minus_oracle_operating_cost_mean": 0.43541666666666656
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.0,
+          "reserve_adjusted_bill_mean": 5.3817581443103135,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 5.3817581443103135,
+          "tariff_minus_oracle_operating_cost_mean": 0.00791666666666667
+        }
+      },
+      "n_days": 36,
+      "small_minus_large_reserve_effect_mean": -0.30874999999999986
+    },
+    "test/load_spike": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 1.4509803921568627,
+          "reserve_adjusted_bill_mean": 5.197790212340803,
+          "reserve_vs_tariff_mean": 1.7415263131375004e-17,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 5.197790212340803,
+          "tariff_minus_oracle_operating_cost_mean": 0.0
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.0392156862745098,
+          "reserve_adjusted_bill_mean": 4.801079686025014,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.801079686025014,
+          "tariff_minus_oracle_operating_cost_mean": 3.483052626275001e-17
+        }
+      },
+      "n_days": 51,
+      "small_minus_large_reserve_effect_mean": 1.7415263131375004e-17
+    },
+    "test/missed_alert": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 0.0,
+          "reserve_adjusted_bill_mean": 5.684629827370953,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 5.684629827370953,
+          "tariff_minus_oracle_operating_cost_mean": 0.2198571428571428
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.0,
+          "reserve_adjusted_bill_mean": 4.9719193010551646,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.9719193010551646,
+          "tariff_minus_oracle_operating_cost_mean": 0.008142857142857122
+        }
+      },
+      "n_days": 35,
+      "small_minus_large_reserve_effect_mean": 0.0
+    },
+    "test/normal": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 0.527027027027027,
+          "reserve_adjusted_bill_mean": 4.631795733080842,
+          "reserve_vs_tariff_mean": 0.003905405405405387,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.627890327675437,
+          "tariff_minus_oracle_operating_cost_mean": 1.9203857723245952e-17
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.008108108108108109,
+          "reserve_adjusted_bill_mean": 4.258517639197485,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.258517639197485,
+          "tariff_minus_oracle_operating_cost_mean": 1.5603134400137336e-17
+        }
+      },
+      "n_days": 370,
+      "small_minus_large_reserve_effect_mean": 0.003905405405405387
+    },
+    "test/price_spike": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 1.5348837209302326,
+          "reserve_adjusted_bill_mean": 5.038499084664763,
+          "reserve_vs_tariff_mean": -0.2519186046511628,
+          "reserve_vs_tariff_p90": -0.3840541754109035,
+          "tariff_adjusted_bill_mean": 5.290417689315926,
+          "tariff_minus_oracle_operating_cost_mean": 0.3347093023255814
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.0,
+          "reserve_adjusted_bill_mean": 4.487253674628043,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.487253674628043,
+          "tariff_minus_oracle_operating_cost_mean": -2.0655312086049424e-17
+        }
+      },
+      "n_days": 43,
+      "small_minus_large_reserve_effect_mean": -0.2519186046511628
+    },
+    "test/spike": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 1.476923076923077,
+          "reserve_adjusted_bill_mean": 5.417712566250042,
+          "reserve_vs_tariff_mean": -0.168826923076923,
+          "reserve_vs_tariff_p90": -0.42528562922443847,
+          "tariff_adjusted_bill_mean": 5.586539489326965,
+          "tariff_minus_oracle_operating_cost_mean": 0.2312884615384615
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.015384615384615385,
+          "reserve_adjusted_bill_mean": 4.858078963011176,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.858078963011176,
+          "tariff_minus_oracle_operating_cost_mean": 0.0021923076923077004
+        }
+      },
+      "n_days": 130,
+      "small_minus_large_reserve_effect_mean": -0.168826923076923
+    },
+    "test/true_alert": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 2.0210526315789474,
+          "reserve_adjusted_bill_mean": 5.319374627942338,
+          "reserve_vs_tariff_mean": -0.2310263157894736,
+          "reserve_vs_tariff_p90": -0.4275000000000002,
+          "tariff_adjusted_bill_mean": 5.550400943731812,
+          "tariff_minus_oracle_operating_cost_mean": 0.23549999999999996
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.021052631578947368,
+          "reserve_adjusted_bill_mean": 4.816137785837075,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.816137785837075,
+          "tariff_minus_oracle_operating_cost_mean": 1.8698493046318426e-17
+        }
+      },
+      "n_days": 95,
+      "small_minus_large_reserve_effect_mean": -0.2310263157894736
+    },
+    "test/true_negative": {
+      "by_capacity": {
+        "3_5_kwh": {
+          "before_alert_soc_kwh_mean": 3.5,
+          "before_spike_extra_reserve_kwh_mean": 0.0,
+          "reserve_adjusted_bill_mean": 4.639401395376665,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.639401395376665,
+          "tariff_minus_oracle_operating_cost_mean": 9.724581237592612e-18
+        },
+        "6_kwh": {
+          "before_alert_soc_kwh_mean": 6.0,
+          "before_spike_extra_reserve_kwh_mean": 0.0,
+          "reserve_adjusted_bill_mean": 4.2690594821995616,
+          "reserve_vs_tariff_mean": 0.0,
+          "reserve_vs_tariff_p90": 0.0,
+          "tariff_adjusted_bill_mean": 4.2690594821995616,
+          "tariff_minus_oracle_operating_cost_mean": 8.103817697993843e-18
+        }
+      },
+      "n_days": 274,
+      "small_minus_large_reserve_effect_mean": 0.0
+    }
+  },
+  "manifest": {
+    "config": {
+      "alert_probability_high": 0.8,
+      "alert_probability_low": 0.2,
+      "event_probability_high": 0.7,
+      "event_probability_low": 0.1,
+      "high_risk_probability": 0.3,
+      "load_spike_kwh": 1.0,
+      "noisy_alert_probability_high": 0.6,
+      "noisy_alert_probability_low": 0.4,
+      "price_spike": 0.3,
+      "strong_spike_multiplier": 1.5
+    },
+    "splits": {
+      "stress": {
+        "base_days": 200,
+        "episodes": 600,
+        "seed": 404,
+        "sha256": "55a03eca985164a3d04bdfdc7d4edb0f4038f7b517c4ca83a2ae90288a8777b3",
+        "variants": [
+          "standard",
+          "strong_spike",
+          "noisy_alert"
+        ]
+      },
+      "test": {
+        "base_days": 500,
+        "episodes": 500,
+        "seed": 303,
+        "sha256": "6e4cfeff8873045d14cd7d7511b80c6d77ff883157a9f9723a9ae304eeed6ab8",
+        "variants": [
+          "standard"
+        ]
+      },
+      "train": {
+        "base_days": 1200,
+        "episodes": 1200,
+        "seed": 101,
+        "sha256": "ce87e28d2d630ed7f90f5980fce960147b66d01afcc6de79b971a7781dde1e6e",
+        "variants": [
+          "standard"
+        ]
+      },
+      "validation": {
+        "base_days": 300,
+        "episodes": 300,
+        "seed": 202,
+        "sha256": "d46af6dc692deb88fcb8a38973ef93eeb834e7c5ad9ccc2fddf9939df5473a84",
+        "variants": [
+          "standard"
+        ]
+      }
+    },
+    "version": "synthetic-v1"
+  },
+  "rules": {
+    "reserve": {
+      "charge_below": 0.15,
+      "discharge_above": 0.25,
+      "reserve_kwh": 3.5
+    },
+    "tariff": {
+      "charge_below": 0.15,
+      "discharge_above": 0.25,
+      "reserve_kwh": 0.0
+    }
+  }
+}

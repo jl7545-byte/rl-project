@@ -1,0 +1,55 @@
+{
+  "config": {
+    "alert_probability_high": 0.8,
+    "alert_probability_low": 0.2,
+    "event_probability_high": 0.7,
+    "event_probability_low": 0.1,
+    "high_risk_probability": 0.3,
+    "load_spike_kwh": 1.0,
+    "noisy_alert_probability_high": 0.6,
+    "noisy_alert_probability_low": 0.4,
+    "price_spike": 0.3,
+    "strong_spike_multiplier": 1.5
+  },
+  "splits": {
+    "stress": {
+      "base_days": 200,
+      "episodes": 600,
+      "seed": 404,
+      "sha256": "55a03eca985164a3d04bdfdc7d4edb0f4038f7b517c4ca83a2ae90288a8777b3",
+      "variants": [
+        "standard",
+        "strong_spike",
+        "noisy_alert"
+      ]
+    },
+    "test": {
+      "base_days": 500,
+      "episodes": 500,
+      "seed": 303,
+      "sha256": "6e4cfeff8873045d14cd7d7511b80c6d77ff883157a9f9723a9ae304eeed6ab8",
+      "variants": [
+        "standard"
+      ]
+    },
+    "train": {
+      "base_days": 1200,
+      "episodes": 1200,
+      "seed": 101,
+      "sha256": "ce87e28d2d630ed7f90f5980fce960147b66d01afcc6de79b971a7781dde1e6e",
+      "variants": [
+        "standard"
+      ]
+    },
+    "validation": {
+      "base_days": 300,
+      "episodes": 300,
+      "seed": 202,
+      "sha256": "d46af6dc692deb88fcb8a38973ef93eeb834e7c5ad9ccc2fddf9939df5473a84",
+      "variants": [
+        "standard"
+      ]
+    }
+  },
+  "version": "synthetic-v1"
+}

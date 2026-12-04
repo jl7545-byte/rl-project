@@ -1,0 +1,179 @@
+{
+  "manifest": {
+    "base_days": 500,
+    "delay_probability": 0.5,
+    "delayed_hours": [
+      19,
+      20
+    ],
+    "ordinary_hours": [
+      18,
+      19
+    ],
+    "protocol": "paired-timing-v1",
+    "seed": 606,
+    "sha256": "c4a8a5f19cc8d7006346345b96323219828e6cb3d772128baa7fd35e12367c7c"
+  },
+  "settings": {
+    "3_5_kwh": {
+      "delayed": {
+        "all": {
+          "days": 500,
+          "mean_delta": -0.03756000000000003,
+          "oracle_headroom": 0.11400000000000046,
+          "p90_delta": -0.10505473159210954
+        },
+        "normal": {
+          "days": 359,
+          "mean_delta": 0.004498607242339823,
+          "oracle_headroom": 5.145991958151144e-16,
+          "p90_delta": 0.0
+        },
+        "price_bearing": {
+          "days": 97,
+          "mean_delta": -0.210257731958763,
+          "oracle_headroom": 0.5876288659793817,
+          "p90_delta": -0.12832018461845074
+        },
+        "spike": {
+          "days": 141,
+          "mean_delta": -0.14464539007092206,
+          "oracle_headroom": 0.40425531914893653,
+          "p90_delta": -0.22476630761845406
+        }
+      },
+      "ordinary": {
+        "all": {
+          "days": 500,
+          "mean_delta": -0.040694999999999995,
+          "oracle_headroom": 0.07324500000000043,
+          "p90_delta": -0.12457971972724113
+        },
+        "normal": {
+          "days": 359,
+          "mean_delta": 0.004498607242339823,
+          "oracle_headroom": 5.145991958151144e-16,
+          "p90_delta": 0.0
+        },
+        "price_bearing": {
+          "days": 97,
+          "mean_delta": -0.2264175257731958,
+          "oracle_headroom": 0.3775515463917527,
+          "p90_delta": -0.2285688093685705
+        },
+        "spike": {
+          "days": 141,
+          "mean_delta": -0.15576241134751767,
+          "oracle_headroom": 0.2597340425531917,
+          "p90_delta": -0.1892547846611201
+        }
+      },
+      "randomized": {
+        "all": {
+          "days": 500,
+          "mean_delta": -0.03756,
+          "oracle_headroom": 0.09120000000000046,
+          "p90_delta": -0.06533563845598511
+        },
+        "normal": {
+          "days": 359,
+          "mean_delta": 0.004498607242339823,
+          "oracle_headroom": 5.145991958151144e-16,
+          "p90_delta": 0.0
+        },
+        "price_bearing": {
+          "days": 97,
+          "mean_delta": -0.21025773195876285,
+          "oracle_headroom": 0.47010309278350537,
+          "p90_delta": -0.17424822629810688
+        },
+        "spike": {
+          "days": 141,
+          "mean_delta": -0.14464539007092198,
+          "oracle_headroom": 0.32340425531914924,
+          "p90_delta": -0.17846194397064608
+        }
+      }
+    },
+    "6_kwh": {
+      "delayed": {
+        "all": {
+          "days": 500,
+          "mean_delta": -0.0011400000000000006,
+          "oracle_headroom": 0.047310000000000185,
+          "p90_delta": 0.0
+        },
+        "normal": {
+          "days": 359,
+          "mean_delta": 0.0,
+          "oracle_headroom": 2.3379626925253995e-16,
+          "p90_delta": 0.0
+        },
+        "price_bearing": {
+          "days": 97,
+          "mean_delta": -0.005876288659793817,
+          "oracle_headroom": 0.2438659793814433,
+          "p90_delta": 0.0
+        },
+        "spike": {
+          "days": 141,
+          "mean_delta": -0.004042553191489363,
+          "oracle_headroom": 0.16776595744680856,
+          "p90_delta": 0.0
+        }
+      },
+      "ordinary": {
+        "all": {
+          "days": 500,
+          "mean_delta": -0.0011400000000000006,
+          "oracle_headroom": 0.0017100000000002105,
+          "p90_delta": -0.0030138006168023423
+        },
+        "normal": {
+          "days": 359,
+          "mean_delta": 0.0,
+          "oracle_headroom": 2.3379626925253995e-16,
+          "p90_delta": 0.0
+        },
+        "price_bearing": {
+          "days": 97,
+          "mean_delta": -0.005876288659793817,
+          "oracle_headroom": 0.008814432989690896,
+          "p90_delta": 0.0
+        },
+        "spike": {
+          "days": 141,
+          "mean_delta": -0.004042553191489363,
+          "oracle_headroom": 0.006063829787234193,
+          "p90_delta": 0.0
+        }
+      },
+      "randomized": {
+        "all": {
+          "days": 500,
+          "mean_delta": -0.0011400000000000006,
+          "oracle_headroom": 0.0245100000000002,
+          "p90_delta": 0.0
+        },
+        "normal": {
+          "days": 359,
+          "mean_delta": 0.0,
+          "oracle_headroom": 2.3379626925253995e-16,
+          "p90_delta": 0.0
+        },
+        "price_bearing": {
+          "days": 97,
+          "mean_delta": -0.005876288659793817,
+          "oracle_headroom": 0.12634020618556716,
+          "p90_delta": -0.07305688380565467
+        },
+        "spike": {
+          "days": 141,
+          "mean_delta": -0.004042553191489363,
+          "oracle_headroom": 0.08691489361702139,
+          "p90_delta": 0.0
+        }
+      }
+    }
+  }
+}

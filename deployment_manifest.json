@@ -1,0 +1,21 @@
+{
+  "base_days": 500,
+  "episodes": 1000,
+  "price_bin_edges": [
+    0.15,
+    0.25,
+    0.45,
+    0.65
+  ],
+  "protocol": "post-hoc-price-bin-fallback-v1",
+  "seed": 505,
+  "sha256": "436a9b92243fceb5f84d5648fe99b91157670a35cc09a0bc99e081596e2c658d",
+  "split": "deployment",
+  "stress_price_per_kwh": 0.75,
+  "training_price_bins": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "n_price_bearing_strong_spike_days": 32,
+  "price_bin_edges": [
+    0.15,
+    0.25,
+    0.45,
+    0.65
+  ],
+  "settings": {
+    "main": {
+      "decisions": 1280,
+      "idle": 1280,
+      "outside_training_price_bins": 1280,
+      "outside_training_price_bins_and_idle": 1280
+    },
+    "small_battery": {
+      "decisions": 1280,
+      "idle": 1280,
+      "outside_training_price_bins": 1280,
+      "outside_training_price_bins_and_idle": 1280
+    }
+  },
+  "training_price_bins": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

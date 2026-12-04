@@ -1,1 +1,243 @@
 # rl-project
+
+## Synthetic scenarios
+
+`src/scenarios.py` generates 24-hour price and load traces. It draws a hidden
+risk regime for each base day, then samples the alert and event independently
+conditional on that regime. The alert is visible only in hours 16 and 17;
+the realized price or load spike affects only hours 18 and 19. Under the
+default configuration the theoretical spike probabilities with and without
+an alert are about 47.9% and 15.8%, respectively. With no alert the
+probability is `(0.30 × 0.20 × 0.70 + 0.70 × 0.80 × 0.10) /
+(0.30 × 0.20 + 0.70 × 0.80) = 0.098 / 0.62`. These are theoretical
+probabilities under the simulator, not estimates from household data.
+
+- `train`: 1,200 base days (seed 101); `validation`: 300 (seed 202);
+  `test`: 500 (seed 303). Use only validation to tune policies.
+- `stress`: 200 separate base days (seed 404), with three paired versions
+  per day. One keeps the standard setting, one increases the spike
+  increments by 50%, and one reduces alert quality without changing the
+  realized prices or loads. Report these comparisons separately from
+  regular test results.
+
+Use `generate_split("train")` or the corresponding split name. Pass only
+`scenario.hours` to `BatteryEnv.reset()` and pass only the environment's
+current observation to online policies. Keep the event label, variant and
+IDs for offline analysis. Use independent seeds for policy training.
+
+`scenario_manifest.json` freezes the default configuration, split membership
+and hourly traces via per-split hashes. Verify the frozen data from the
+project root:
+
+```powershell
+python -B -m src.scenarios --verify-manifest scenario_manifest.json
+```
+
+## Battery environment
+
+`src/env.py` simulates one household over a fixed 24-hour episode. It uses
+the Python standard library (Python 3.10+).
+
+- Pass 24 `HourInput` records to `BatteryEnv.reset(day)`. Each record contains
+  the price (currency/kWh), load (kWh for that hour), and alert available at
+  the decision time. `NOT_APPLICABLE` is distinct from `NO_ALERT`.
+- Choose from `env.feasible_actions()` and pass the action to `env.step()`.
+  An action is a change in **stored** kWh: positive charges, negative
+  discharges, and zero idles. Meter-side energy is calculated using the
+  respective efficiencies. The environment rejects actions that exceed
+  capacity or power limits, or would export to the grid.
+- The default simulated battery is 6 kWh, starts at 3 kWh, has 2.5 kW
+  charge and discharge power limits, and uses 95% efficiency in each
+  direction. These assumptions are configurable.
+- The utility bill is grid import times tariff. At the final step, the
+  adjusted bill adds `(initial_soc - final_soc) * terminal_value_per_kwh`.
+  This credits leftover energy and charges for a deficit; it is not a
+  requirement to end at the initial SoC. Wear is a separate proxy
+  proportional to stored-energy throughput. The default reward is the
+  negative sum of the adjusted bill and wear cost. Any alert-based shaping
+  is applied only by the training loop, never by the environment.
+- The final step terminates with no next observation. `env.history` contains
+  hourly accounting records, and `env.summary()` reports episode totals.
+  The baseline without battery dispatch can use idle throughout.
+
+## Controllers and SARSA ablation
+
+The online baselines are idle, tariff-based dispatch, and tariff-based
+dispatch with an alert-triggered reserve. The reserve rule uses only the
+current observation and holds a minimum SoC during alerts at hours 16–17.
+The offline perfect-foresight dynamic program sees the entire realized day.
+It minimizes adjusted bill plus wear under the same action and transition
+rules; it is a lower bound for that objective only, not a deployable policy.
+
+The tabular on-policy agent bins the current price, load and battery
+energy (0.5 kWh) and keeps hour and alert status as separate features.
+The four groups cross accumulating traces (`lambda=0` or `0.6`) with
+reserve shaping (off or on). The shaping cost is the configured charge
+per missing kWh below the reserve target after dispatch in hours 16–17
+with an alert. It is not a physical constraint or a utility charge.
+Training subtracts the idle cost from the optimization cost to center
+the signal, uses undiscounted returns, and bootstraps only on nonterminal
+steps. Evaluation is greedy over feasible actions.
+
+```powershell
+python -B -m src.train --seed 11 --epochs 8 --output ablation-seed11.json
+```
+
+This command uses only the training and validation pools. It selects a
+shared learning rate across the two unshaped groups, then a shared reserve
+setting across the two shaped groups. The validation score gives equal
+weight to mean operating cost on normal days and on spike days. The JSON
+checkpoint records all four trained Q-tables, curves and selected rules.
+`src.train.restore_policies()` loads the online policies for evaluation.
+Use a new output file for each run. Formal test and stress results are
+not produced by this command.
+
+## Paired held-out experiments
+
+```powershell
+python -B -m src.evaluate --out results --jobs 5
+python -B -m src.diagnose_support --results results
+python -m pip install -r requirements-figures.txt
+python -B -m src.plot_results --results results
+```
+
+The evaluator verifies the frozen scenario manifest, then fits eight epochs
+for seeds `11, 23, 37, 53, 71`, using only train and validation for fitting
+and hyperparameter selection. Every method is replayed on the same 500
+test days plus 200 stress base days with three paired versions each. A
+completed fit is cached under `results/checkpoints/`; rerunning with the
+same output directory resumes fitting. Use a new output directory to
+retrain from scratch. Evaluation requires Python 3.10+ and no external
+packages; plotting uses Matplotlib.
+
+- **Main experiment:** the original 6 kWh battery, starting at 3 kWh.
+- **Capacity sensitivity:** a 3.5 kWh battery starting at 1.5 kWh, with
+  the same power limits, efficiencies, action set and exogenous traces.
+  Models are retrained and rules retuned on train/validation only. This
+  setting was selected after validation revealed no room to improve on
+  the tariff rule at 6 kWh, before inspecting any held-out policy results.
+  It is a diagnostic capacity/initial-charge comparison, not a pure
+  capacity intervention or a replacement for the main experiment.
+
+The primary outcomes are normal-day mean adjusted bill and spike-day mean
+and 90th-percentile adjusted bill. For each seed compute differences on
+the same days, as candidate minus reference (negative is cheaper). The
+P90 contrast subtracts the two policies' P90s, not the P90 of daily
+differences. Summaries give the mean and sample SD of the five seed
+statistics; because test days are shared and fixed, that SD describes
+training variability, not uncertainty over the day population. Stress
+variants are compared to their own paired standard version by base-day
+ID and not pooled with normal test results.
+
+`results/summary.json` contains counts, seed-level metrics, contrasts and
+training curves. `results/episodes.csv.gz` contains all per-day outcomes.
+`results/traces.json` preserves a pre-specified example (the first
+correctly alerted joint-spike day), and `results/figures/` contains the
+paper-ready plots.
+See [experiment findings](results/findings.md) for the numerical results
+and limitations. `results/support_audit.json` records how often SARSA
+idled at prices outside its training bins in the stronger-spike stress test.
+
+### Capacity-only control
+
+```powershell
+python -B -m src.capacity_control
+```
+
+This follow-up replays the same held-out traces at 6 and 3.5 kWh, with
+both batteries starting at 3 kWh. All other battery parameters, tariff
+thresholds, and the 3.5 kWh reserve threshold are held fixed. This is a
+post-hoc simulation control on already-used data, not a fresh holdout.
+The three deterministic controllers do not train. It writes
+`results/capacity_control.json` and `results/capacity_control.csv` without
+replacing the original experiment outputs.
+
+### Post-hoc price-support fallback
+
+```powershell
+python -B -m src.deployment
+```
+
+This follow-up loads the original checkpoints from `results/checkpoints/`.
+It does not refit SARSA. On each decision it uses the original policy
+when the current price bin appears in the original training pool, and
+the tariff rule for that hour otherwise. It does not look ahead or relax
+physical feasibility. It detects unsupported **bins**, not every new
+numeric price inside an already supported bin.
+
+The intervention was proposed after inspecting the original stress
+results. A separate seed (505) generates 500 new base days, each with a
+standard and a stress version, frozen in `deployment_manifest.json`
+before the new evaluation. Only the price-bearing spikes change, from
+$0.60/kWh to $0.75/kWh; loads and alerts stay fixed. The original
+SARSA and wrapped policies are compared on the same day and seed.
+Read `results/deployment_comparison.json` for paired summaries and
+`results/deployment_comparison.csv` for per-day outcomes. Zero actions
+with no feasible discharge are counted separately from avoidable idle
+decisions. Do not mix this extension into the original 2×2 ablation.
+
+### Cross-day uncertainty and timing check
+
+`python -B -m src.day_bootstrap` computes 10,000 paired percentile
+bootstrap resamples for the deterministic reserve rule on the regular
+test days. The two policy bills always travel together within a draw.
+`results/day_bootstrap.json` includes the all-day, normal, spike and
+per-event outcomes. Figure 1 uses day intervals for the rule and
+seed-to-seed standard deviations for SARSA.
+
+`python -B -m src.timing_sensitivity` checks `timing_manifest.json` and
+replays the rules and oracle on 500 independent base days. It compares
+18--19 with 19--20 for the same shocks and includes a 50/50 onset draw.
+This post-hoc check does not retune policies or change the original test.
+
+Run all tests from the project root:
+
+```powershell
+python -B -m unittest discover -s tests -v
+```
+
+## Final report and clean reproduction
+
+[ICML-format report](report/paper.pdf) · [LaTeX source](report/paper.tex)
+
+From the repository root, run one command with Python 3.10+ and network
+access to install figure dependencies:
+
+```text
+python reproduce.py
+```
+
+The script creates a fresh virtual environment and results directory,
+runs tests, verifies manifests, and reruns ten seed-by-capacity blocks
+from scratch (four retained SARSA arms per block, 80 training runs
+including validation candidates). It replays the original and follow-up
+experiments, computes day-level uncertainty, and regenerates figures.
+It prints the output path (or use `--out <new-directory>`), and aborts
+if any stage fails. It never writes to the reference results.
+The verifier compares canonical JSON, decompressed CSV, and plain CSV
+contents with the reference results. Add `--exact-figures` to also
+compare figure PDF bytes when using the same rendering stack. The three
+scenario manifests are kept in the repository and checked, not overwritten.
+Verified on Windows with Python 3.13.9, five workers, and Matplotlib
+3.10.6: a clean run took about 3 minutes 35 seconds, passed 31 tests,
+matched 10 data artifacts, and reproduced all three figure PDFs byte for
+byte. Runtime and PDF rendering can differ across platforms.
+
+To compile the PDF, first edit [`report/authors.tex`](report/authors.tex)
+with the actual author names, correspondence, and each member's
+contribution. The report uses the official 2026 ICML style with a course
+notice (it is not a conference submission). Download the pinned style
+and compile with Tectonic, or use `latexmk -pdf paper.tex` from `report/`:
+
+```powershell
+python -B report/fetch_style.py
+Push-Location report
+tectonic paper.tex
+Pop-Location
+```
+
+If the Python downloader cannot reach ICML, download the
+[official archive](https://media.icml.cc/Conferences/ICML2026/Styles/icml2026.zip)
+and supply it via `python -B report/fetch_style.py --archive <path>`.
+For submission, upload the report and project code as required by the
+course. Do not include the two reference PDFs.
