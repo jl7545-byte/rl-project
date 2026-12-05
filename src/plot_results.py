@@ -9,6 +9,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
+from matplotlib.patches import Patch, Rectangle
 
 
 GROUPS = (
@@ -21,8 +22,8 @@ SETTINGS = (("main", "6 kWh battery"), ("small_battery", "3.5 kWh battery"))
 COLORS = ("#202020", "#0072B2", "#D55E00", "#009E73")
 
 
-def _save(fig, path):
-    fig.savefig(path, bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
+def _save(fig, path, *, tight=True):
+    fig.savefig(path, bbox_inches="tight" if tight else None, metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
@@ -94,14 +95,74 @@ def _example_trace(traces, out):
     _save(fig, out / "example_trace.pdf")
 
 
+def _reserve_grid(grid, out):
+    styles = {
+        "worthwhile": ("#b9dfd4", None, ">1¢ benefit"),
+        "harmful": ("#f7c4a8", None, ">1¢ cost"),
+        "negligible": ("#eeeeee", None, "Within ±1¢"),
+        "inconclusive": ("#fff3d4", "///", "Inconclusive"),
+    }
+    arms = grid["capacities"]
+    levels = grid["manifest"]["alert_levels"]
+    # Fixed geometry keeps the grid aligned without renderer-dependent autosizing.
+    fig = plt.figure(figsize=(3.5, 2.85))
+    ax = fig.add_axes((0.20, 0.36, 0.77, 0.54))
+    gap_ax = fig.add_axes((0.20, 0.22, 0.77, 0.11))
+    ax.set(title="All-day operating savings (¢/day)",
+           ylabel="Spike risk gap (pp)", ylim=(len(levels) - 0.5, -0.5),
+           yticks=range(len(levels)), yticklabels=[
+               f"{100 * level['spike_risk_gap']:.0f}" + ("*" if level["p_alert_high"] == 0.8 else "")
+               for level in reversed(levels)
+           ], xticks=[])
+    ax.title.set_fontsize(9)
+    ax.yaxis.label.set_fontsize(8)
+    gap_ax.set(ylim=(-0.5, 0.5), yticks=[0], yticklabels=["Oracle gap"],
+               xticks=range(len(arms)), xticklabels=[f"{arm['capacity_kwh']:g}" for arm in arms],
+               xlabel="Battery capacity (kWh)")
+    gap_ax.xaxis.label.set_fontsize(8)
+
+    def box(axis, x, y, value, color, hatch=None, signed=False):
+        axis.add_patch(Rectangle((x - 0.5, y - 0.5), 1, 1, facecolor=color,
+                                 edgecolor="#929292" if hatch else "white", linewidth=0.6, hatch=hatch))
+        if hatch:
+            axis.add_patch(Rectangle((x - 0.32, y - 0.24), 0.64, 0.48, facecolor=color, edgecolor="none"))
+        cents = round(100 * value, 1) or 0.0
+        axis.text(x, y, f"{cents:+.1f}" if signed and cents else f"{cents:.1f}", ha="center",
+                  va="center", fontsize=7.5)
+
+    for x, arm in enumerate(arms):
+        for y, cell in enumerate(reversed(arm["cells"])):
+            color, hatch, _ = styles[cell["classification"]]
+            box(ax, x, y, cell["operating_savings"]["estimate"], color, hatch, signed=True)
+        box(gap_ax, x, 0, arm["tariff_minus_oracle"]["estimate"], "#e2eaf4")
+    for axis in (ax, gap_ax):
+        axis.set_xlim(-0.5, len(arms) - 0.5)
+        axis.tick_params(length=0, pad=2, labelsize=7.5)
+        for spine in axis.spines.values():
+            spine.set_visible(False)
+    fig.legend(
+        handles=[Patch(facecolor=color, hatch=hatch, edgecolor="#929292", label=label)
+                 for color, hatch, label in styles.values()],
+        loc="lower center", bbox_to_anchor=(0.5, 0.025), ncol=4, frameon=False,
+        handlelength=1, columnspacing=0.65, fontsize=6.7,
+    )
+    _save(fig, out / "reserve_value.pdf", tight=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results"))
+    parser.add_argument("--reserve-only", action="store_true", help="Plot only the reserve-value grid.")
     args = parser.parse_args()
-    summary = json.loads((args.results / "summary.json").read_text(encoding="utf-8"))
-    traces = json.loads((args.results / "traces.json").read_text(encoding="utf-8"))
     out = args.results / "figures"
     out.mkdir(exist_ok=True)
+    grid = args.results / "reserve_value.json"
+    if args.reserve_only or grid.is_file():
+        _reserve_grid(json.loads(grid.read_text(encoding="utf-8")), out)
+    if args.reserve_only:
+        return
+    summary = json.loads((args.results / "summary.json").read_text(encoding="utf-8"))
+    traces = json.loads((args.results / "traces.json").read_text(encoding="utf-8"))
     bootstrap = json.loads((args.results / "day_bootstrap.json").read_text(encoding="utf-8"))
     _cost_comparison(summary, bootstrap, out)
     _learning_curves(summary, out)

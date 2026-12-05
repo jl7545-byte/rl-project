@@ -1,0 +1,82 @@
+\appendix
+\section{Cost-accounting sensitivity}
+
+\paragraph{Fixed trajectories and alternative costs.}
+We use the same 1,500 frozen base days and fixed rule parameters as in
+Figure 3. We cross three wear rates,
+$w\in\{0,0.02,0.04\}$ dollars per kWh of throughput, with three terminal
+energy values, $v\in\{0.10,0.20,0.30\}$ dollars per kWh of stored energy.
+The nominal setting is $(w,v)=(0.02,0.20)$. This is a post-hoc check around
+the nominal accounting assumptions, not a calibration to any household
+or battery. We do not retune either rule, retrain SARSA, or re-optimize
+the oracle under the alternative assumptions.
+
+\paragraph{Repricing and uncertainty.}
+For each fixed tariff/forced-alert reserve pair on base day $d$, let
+$M$ be the raw meter bill, $Q=\sum_t |a_t|$ be battery throughput, and
+$s_{24}$ be final stored energy. The superscripts $T$ and $R$ denote
+tariff and reserve, respectively. Their identical initial energy cancels,
+so operating-cost savings (positive means reserve costs less) are
+\[
+  \Delta_d(w,v) =
+  (M_d^T-M_d^R)+w(Q_d^T-Q_d^R)+v(s_{24,d}^R-s_{24,d}^T).
+\]
+Without an alert the policies coincide. For each alert level we therefore
+multiply the forced-alert contrast by that level's alert probability
+conditional on the day's latent risk regime. We average over all base
+days, not just spike days. Gain over random subtracts the corresponding
+contrast at the 38\% random-alert level on each matched day. We use the
+same 10,000 paired whole-day bootstrap resamples as Figure 3; all 95\%
+intervals are pointwise. The $\pm 1$ cent/day band is a descriptive
+threshold in the simulator, not an adoption threshold.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrcccc@{}}
+\toprule
+$w$ & $v$ & 3.5 kWh: original & 3.5 kWh: gain over random &
+4.5 kWh: original & Cells above band \\
+\midrule
+0.00 & 0.10 & 3.81 [3.23, 4.41] & 2.08 [1.77, 2.40] & 0.70 [0.47, 0.94] & 8 \\
+0.00 & 0.20 & 4.24 [3.68, 4.84] & 2.00 [1.69, 2.32] & 1.13 [0.93, 1.36] & 11 \\
+0.00 & 0.30 & 4.67 [4.12, 5.26] & 1.92 [1.61, 2.24] & 1.57 [1.37, 1.77] & 14 \\
+0.02 & 0.10 & 3.89 [3.32, 4.50] & 2.06 [1.76, 2.38] & 0.79 [0.57, 1.03] & 9 \\
+\textbf{0.02} & \textbf{0.20} & \textbf{4.33 [3.77, 4.92]} &
+  \textbf{1.98 [1.68, 2.30]} & \textbf{1.22 [1.02, 1.44]} & \textbf{12} \\
+0.02 & 0.30 & 4.76 [4.20, 5.35] & 1.90 [1.59, 2.23] & 1.65 [1.46, 1.86] & 14 \\
+0.04 & 0.10 & 3.98 [3.41, 4.58] & 2.05 [1.74, 2.36] & 0.88 [0.65, 1.11] & 9 \\
+0.04 & 0.20 & 4.41 [3.85, 5.00] & 1.97 [1.66, 2.29] & 1.31 [1.11, 1.52] & 12 \\
+0.04 & 0.30 & 4.84 [4.29, 5.43] & 1.89 [1.57, 2.21] & 1.74 [1.55, 1.95] & 15 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.96\linewidth}{\textbf{Nine accounting settings.}
+$w$ and $v$ are in dollars per kWh; estimates and pointwise 95\%
+intervals are in cents/day. The final column counts intervals lying
+entirely above $+1$ cent/day, out of 30 cells per setting. Bold denotes
+the nominal setting.}
+\end{center}
+
+\paragraph{Interpretation.}
+At 3.5 kWh, all five alert levels clear the band in all nine settings,
+and the original alert adds savings over random in every setting.
+At 4.5 kWh the original alert clears the band in five settings, is
+within it in one, and is inconclusive in three. At 5--6 kWh all
+intervals are within the band throughout. The small-capacity result
+persists under these assumptions, but the transition at intermediate
+capacities depends on accounting. This does not estimate real-world
+payback or the cost of obtaining alerts.
+
+\paragraph{Reproduction.}
+\begingroup\raggedright
+From the repository root, run \verb|python -B -m src.cost_sensitivity|.
+The script checks \nolinkurl{reserve_value_manifest.json} and writes
+\nolinkurl{results/cost_sensitivity.json} with all 270 cells, including
+estimates and intervals. The nominal row matches
+\nolinkurl{results/reserve_value.json} to floating-point precision.
+\texttt{python reproduce.py} rebuilds and checks these outputs and the
+main experiments in a fresh environment. The repository README indexes
+the data splits, SARSA settings, and other follow-up artifacts.\par
+\endgroup

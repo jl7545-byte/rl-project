@@ -30,8 +30,8 @@ def main() -> None:
         python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
         def run(*command: str) -> None:
-            print(f"> python {' '.join(command)}", flush=True)
-            subprocess.run([str(python), *command], cwd=ROOT, check=True)
+            print(f"> python -E {' '.join(command)}", flush=True)
+            subprocess.run([str(python), "-E", *command], cwd=ROOT, check=True)
 
         run("-B", "-m", "unittest", "discover", "-s", "tests")
         run("-B", "-m", "src.scenarios", "--verify-manifest", "scenario_manifest.json")
@@ -41,6 +41,8 @@ def main() -> None:
         run("-B", "-m", "src.deployment", "--results", str(output))
         run("-B", "-m", "src.day_bootstrap", "--results", str(output))
         run("-B", "-m", "src.timing_sensitivity", "--out", str(output))
+        run("-B", "-m", "src.reserve_value", "--out", str(output))
+        run("-B", "-m", "src.cost_sensitivity", "--out", str(output))
         run("-m", "pip", "install", "-r", "requirements-figures.txt")
         run("-B", "-m", "src.plot_results", "--results", str(output))
         flags = ("--exact-figures",) if args.exact_figures else ()

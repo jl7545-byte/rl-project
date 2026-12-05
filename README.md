@@ -97,6 +97,8 @@ not produced by this command.
 ```powershell
 python -B -m src.evaluate --out results --jobs 5
 python -B -m src.diagnose_support --results results
+python -B -m src.day_bootstrap --results results
+python -B -m src.reserve_value --out results
 python -m pip install -r requirements-figures.txt
 python -B -m src.plot_results --results results
 ```
@@ -190,6 +192,45 @@ replays the rules and oracle on 500 independent base days. It compares
 18--19 with 19--20 for the same shocks and includes a 50/50 onset draw.
 This post-hoc check does not retune policies or change the original test.
 
+### When is a reserve worth holding?
+
+```powershell
+python -B -m src.reserve_value
+python -B -m src.plot_results --reserve-only
+```
+
+The post-hoc grid replays the fixed rules on 1,500 new base days from
+seed 707, with the original 18–19 spike window and original spike mix.
+Six capacities (3.5–6 kWh, by 0.5 kWh) start at 3 kWh. At each capacity,
+all five signal levels issue alerts with the same 38% marginal probability
+under the generator. Their high-/low-risk alert probabilities are
+0.38/0.38 (random), 0.52/0.32, 0.66/0.26, 0.80/0.20 (original),
+and 0.94/0.14. For each trace we evaluate the reserve rule with the
+alert forced on, then weight the resulting gain by the alert probability
+in that trace's latent regime. Without an alert the two rules are
+identical. This averages out alert draws without exposing risk or future
+prices to the rules. None of the policies is retuned or retrained.
+
+[`reserve_value_manifest.json`](reserve_value_manifest.json) fixes the
+grid, data and simulation effect band. [`results/reserve_value.json`](results/reserve_value.json)
+reports savings in operating cost (including the wear proxy), savings
+in adjusted bill, incremental operating savings over a random alert, and
+the tariff-to-oracle cost gap. Intervals use the same 10,000 paired
+whole-day bootstrap draws for every contrast and are pointwise, not
+simultaneous. In the [condition map](results/figures/reserve_value.pdf),
+intervals wholly above +$0.01/day, below −$0.01/day, or within that band
+are labeled `>1¢ benefit`, `>1¢ cost`, or `Within ±1¢`, respectively;
+remaining cells are inconclusive. The band was set before the grid
+evaluation to describe effects in this simulator. It is not a
+break-even or adoption threshold. The map only classifies tested cells.
+
+The [cost-accounting supplement](report/supplement.pdf) reprices
+the same rule trajectories under nine combinations of wear and terminal
+energy values, without retraining or re-optimizing policies. Run
+`python -B -m src.cost_sensitivity` to reproduce
+[`results/cost_sensitivity.json`](results/cost_sensitivity.json), with all
+270 estimates, intervals, and classifications.
+
 Run all tests from the project root:
 
 ```powershell
@@ -198,7 +239,11 @@ python -B -m unittest discover -s tests -v
 
 ## Final report and clean reproduction
 
-[ICML-format report](report/paper.pdf) · [LaTeX source](report/paper.tex)
+[Five-page ICML report](report/paper.pdf) · [Standalone Supplement A](report/supplement.pdf) ·
+[Combined report and appendix](report/paper_with_appendix.pdf) · [LaTeX source](report/paper.tex)
+
+The main report and Supplement A can be read separately. The combined
+PDF contains the same report followed by Supplement A on a separate page.
 
 From the repository root, run one command with Python 3.10+ and network
 access to install figure dependencies:
@@ -216,12 +261,14 @@ It prints the output path (or use `--out <new-directory>`), and aborts
 if any stage fails. It never writes to the reference results.
 The verifier compares canonical JSON, decompressed CSV, and plain CSV
 contents with the reference results. Add `--exact-figures` to also
-compare figure PDF bytes when using the same rendering stack. The three
+compare figure PDF bytes when using the same rendering stack. The four
 scenario manifests are kept in the repository and checked, not overwritten.
-Verified on Windows with Python 3.13.9, five workers, and Matplotlib
-3.10.6: a clean run took about 3 minutes 35 seconds, passed 31 tests,
-matched 10 data artifacts, and reproduced all three figure PDFs byte for
-byte. Runtime and PDF rendering can differ across platforms.
+Reference figures use a fresh pip environment, as in `reproduce.py`;
+a preinstalled Conda build of the same Matplotlib version can render
+slightly differently. Runtime and PDF rendering can differ across platforms.
+On Windows (Python 3.13.9, five workers), the final clean run took about
+4 minutes 34 seconds, passed 38 tests, matched 12 data artifacts, and
+rebuilt all four figure PDFs byte for byte with `--exact-figures`.
 
 To compile the PDF, first edit [`report/authors.tex`](report/authors.tex)
 with the actual author names, correspondence, and each member's
@@ -233,6 +280,8 @@ and compile with Tectonic, or use `latexmk -pdf paper.tex` from `report/`:
 python -B report/fetch_style.py
 Push-Location report
 tectonic paper.tex
+tectonic supplement.tex
+tectonic paper_with_appendix.tex
 Pop-Location
 ```
 

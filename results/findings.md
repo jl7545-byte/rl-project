@@ -114,10 +114,44 @@ the delay, so the apparent optimality of the rule depends on timing.
 This limited post-hoc check does not establish robustness to arbitrary
 timing and does not evaluate retrained SARSA.
 
+## When is holding a reserve worth it?
+
+On 1,500 new base days under the original timing, the fixed reserve and
+tariff rules were compared at six capacities and five signal qualities.
+All capacities started at 3 kWh, and all signals shared a 38% marginal
+alert rate. Here positive values are savings: tariff operating cost
+minus reserve operating cost, including the wear proxy.
+
+- At 3.5 kWh, random alerts alone saved **2.34 cents/day** (95% CI
+  2.04–2.67). The original signal saved **4.33 cents/day** (3.77–4.92),
+  an incremental **1.98 cents/day** (1.68–2.30) over the random signal.
+  The original signal saved 4.24 cents/day in adjusted bill (3.68–4.84).
+- At 4.5 kWh, only the original and the strongest signal cleared the
+  one-cent/day threshold with their full intervals; the middle signal
+  (21.4-point spike risk gap) was inconclusive. The two least informative
+  signals were within the near-zero band.
+- At 5–6 kWh, every interval was within ±1 cent/day. At 5 kWh all five
+  estimates were slightly negative. The tariff-to-oracle gap was
+  3.67 and 3.59 cents/day at 5 and 5.5 kWh, respectively, versus
+  0.10 cent/day at 6 kWh. Little improvement from the fixed rule does
+  not always mean little room to improve.
+
+The map has 12 cells with intervals entirely above +1 cent/day, 17
+within ±1 cent/day, and one inconclusive cell. None has an interval
+entirely below −1 cent/day. These are pointwise intervals and the band
+describes effects in the simulator, not economic viability in deployment.
+
+Repricing the same trajectories under nine accounting assumptions
+preserved the 3.5 kWh original-alert savings (3.81–4.84 cents/day) and
+the within-band effects at 5–6 kWh. At 4.5 kWh the original alert only
+cleared the band in five settings, so the apparent transition depends
+on accounting. See the [cost-accounting supplement](../report/cost_sensitivity.md).
+
 All results are from synthetic conditions and do not estimate real-world dollar savings.
 
 Sources: [summary](summary.json), [per-day outcomes](episodes.csv.gz),
 [support audit](support_audit.json), [cost trade-off figure](figures/cost_tradeoff.pdf),
 [capacity-only results](capacity_control.json) with [per-day outcomes](capacity_control.csv),
 [deployment results](deployment_comparison.json) with [per-day outcomes](deployment_comparison.csv),
-[bootstrap intervals](day_bootstrap.json), and [timing sensitivity](timing_sensitivity.json).
+[bootstrap intervals](day_bootstrap.json), [timing sensitivity](timing_sensitivity.json),
+and [reserve-value results](reserve_value.json) with the [condition map](figures/reserve_value.pdf).

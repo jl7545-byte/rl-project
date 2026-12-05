@@ -1,0 +1,907 @@
+{
+  "alert_integration": "analytic expectation over alert draws conditional on latent risk",
+  "base_days": 1500,
+  "bootstrap": "pointwise 95% paired percentile intervals, resampling whole base days",
+  "capacities": [
+    {
+      "capacity_kwh": 3.5,
+      "cells": [
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.019369233333333336,
+              0.02570201250000001
+            ],
+            "estimate": 0.02240036666666667
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "operating_savings": {
+            "ci95": [
+              0.020419252499999995,
+              0.02668434416666665
+            ],
+            "estimate": 0.02342383333333332
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.025259303333333337,
+              0.03312581000000001
+            ],
+            "estimate": 0.029063466666666673
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.005586339166666667,
+              0.007676021666666668
+            ],
+            "estimate": 0.006609500000000001
+          },
+          "operating_savings": {
+            "ci95": [
+              0.026256503333333323,
+              0.03407720499999998
+            ],
+            "estimate": 0.03003333333333332
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.03104627,
+              0.040708212500000014
+            ],
+            "estimate": 0.035726566666666675
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.011172678333333333,
+              0.015352043333333336
+            ],
+            "estimate": 0.013219000000000002
+          },
+          "operating_savings": {
+            "ci95": [
+              0.031982995833333326,
+              0.041637979166666665
+            ],
+            "estimate": 0.03664283333333332
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.0367993,
+              0.048353366666666675
+            ],
+            "estimate": 0.04238966666666667
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.0167590175,
+              0.023028065000000004
+            ],
+            "estimate": 0.019828500000000002
+          },
+          "operating_savings": {
+            "ci95": [
+              0.03767347499999998,
+              0.049211433333333325
+            ],
+            "estimate": 0.043252333333333316
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.04249697416666666,
+              0.055954045
+            ],
+            "estimate": 0.04905276666666667
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.02234535666666666,
+              0.030704086666666665
+            ],
+            "estimate": 0.026437999999999996
+          },
+          "operating_savings": {
+            "ci95": [
+              0.0432975775,
+              0.05678253
+            ],
+            "estimate": 0.049861833333333314
+          }
+        }
+      ],
+      "tariff_minus_oracle": {
+        "ci95": [
+          0.06270000000000069,
+          0.07875500000000064
+        ],
+        "estimate": 0.07039500000000067
+      }
+    },
+    {
+      "capacity_kwh": 4.0,
+      "cells": [
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.01057096666666668,
+              0.014977066666666669
+            ],
+            "estimate": 0.01268946666666668
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "operating_savings": {
+            "ci95": [
+              0.011637452500000008,
+              0.015960015833333337
+            ],
+            "estimate": 0.013712933333333333
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.014365241666666676,
+              0.019763068333333335
+            ],
+            "estimate": 0.016990866666666677
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.0035526749999999995,
+              0.0049629533333333305
+            ],
+            "estimate": 0.0042477999999999995
+          },
+          "operating_savings": {
+            "ci95": [
+              0.015372278333333335,
+              0.02070474166666665
+            ],
+            "estimate": 0.017960733333333333
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.01811472333333334,
+              0.024668075000000015
+            ],
+            "estimate": 0.02129226666666668
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.007105349999999999,
+              0.009925906666666661
+            ],
+            "estimate": 0.008495599999999999
+          },
+          "operating_savings": {
+            "ci95": [
+              0.019075780000000004,
+              0.025575119166666663
+            ],
+            "estimate": 0.022208533333333332
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.021774258333333345,
+              0.02961800833333333
+            ],
+            "estimate": 0.025593666666666678
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.010658024999999998,
+              0.014888859999999993
+            ],
+            "estimate": 0.012743399999999998
+          },
+          "operating_savings": {
+            "ci95": [
+              0.022664274999999994,
+              0.03046040833333333
+            ],
+            "estimate": 0.02645633333333333
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.025443356666666677,
+              0.03458549916666666
+            ],
+            "estimate": 0.029895066666666675
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.014210699999999995,
+              0.01985181333333332
+            ],
+            "estimate": 0.016991199999999998
+          },
+          "operating_savings": {
+            "ci95": [
+              0.026283031666666665,
+              0.03539930666666666
+            ],
+            "estimate": 0.030704133333333328
+          }
+        }
+      ],
+      "tariff_minus_oracle": {
+        "ci95": [
+          0.07049000000000036,
+          0.09006000000000035
+        ],
+        "estimate": 0.07999000000000034
+      }
+    },
+    {
+      "capacity_kwh": 4.5,
+      "cells": [
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.0032610333333333423,
+              0.005764014166666673
+            ],
+            "estimate": 0.004458666666666677
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "operating_savings": {
+            "ci95": [
+              0.0043237508333333384,
+              0.006745649166666665
+            ],
+            "estimate": 0.005482133333333333
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.005302383333333343,
+              0.008302686666666677
+            ],
+            "estimate": 0.006753666666666678
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.0018703583333333335,
+              0.0026267375
+            ],
+            "estimate": 0.002241400000000001
+          },
+          "operating_savings": {
+            "ci95": [
+              0.006295861666666669,
+              0.009239483333333338
+            ],
+            "estimate": 0.007723533333333334
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.0072901941666666786,
+              0.010915385833333348
+            ],
+            "estimate": 0.009048666666666677
+          },
+          "classification": "inconclusive",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.003740716666666667,
+              0.005253475
+            ],
+            "estimate": 0.004482800000000002
+          },
+          "operating_savings": {
+            "ci95": [
+              0.008242896666666671,
+              0.011806370833333335
+            ],
+            "estimate": 0.009964933333333335
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.009284625000000006,
+              0.013553700000000005
+            ],
+            "estimate": 0.011343666666666679
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.005611075000000001,
+              0.007880212499999999
+            ],
+            "estimate": 0.006724200000000003
+          },
+          "operating_savings": {
+            "ci95": [
+              0.010186874999999998,
+              0.014383999999999996
+            ],
+            "estimate": 0.012206333333333336
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.01124637416666667,
+              0.016211425000000012
+            ],
+            "estimate": 0.013638666666666677
+          },
+          "classification": "worthwhile",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.007481433333333333,
+              0.010506949999999998
+            ],
+            "estimate": 0.008965600000000002
+          },
+          "operating_savings": {
+            "ci95": [
+              0.012089520000000005,
+              0.016985915833333337
+            ],
+            "estimate": 0.014447733333333336
+          }
+        }
+      ],
+      "tariff_minus_oracle": {
+        "ci95": [
+          0.051205000000000674,
+          0.06593000000000063
+        ],
+        "estimate": 0.05833000000000064
+      }
+    },
+    {
+      "capacity_kwh": 5.0,
+      "cells": [
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              -0.004297799999999994,
+              -0.003198966666666664
+            ],
+            "estimate": -0.0037721333333333258
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": -0.0
+          },
+          "operating_savings": {
+            "ci95": [
+              -0.0032204999999999938,
+              -0.002229333333333327
+            ],
+            "estimate": -0.00274866666666666
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              -0.004034751666666661,
+              -0.002873996666666662
+            ],
+            "estimate": -0.003483533333333326
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.00010886666666666717,
+              0.00037463499999999903
+            ],
+            "estimate": 0.00023499999999999937
+          },
+          "operating_savings": {
+            "ci95": [
+              -0.00301241166666666,
+              -0.0019490549999999919
+            ],
+            "estimate": -0.002513666666666661
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              -0.003803108333333323,
+              -0.0025022874999999964
+            ],
+            "estimate": -0.003194933333333326
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.00021773333333333433,
+              0.0007492699999999981
+            ],
+            "estimate": 0.00046999999999999874
+          },
+          "operating_savings": {
+            "ci95": [
+              -0.0028352999999999963,
+              -0.0016305891666666596
+            ],
+            "estimate": -0.0022786666666666615
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              -0.0035939999999999904,
+              -0.0021129749999999944
+            ],
+            "estimate": -0.002906333333333326
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.00032660000000000143,
+              0.001123904999999997
+            ],
+            "estimate": 0.0007049999999999981
+          },
+          "operating_savings": {
+            "ci95": [
+              -0.00267600833333333,
+              -0.0012939499999999953
+            ],
+            "estimate": -0.002043666666666662
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              -0.003397135833333321,
+              -0.001710723333333326
+            ],
+            "estimate": -0.002617733333333326
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.0004354666666666689,
+              0.0014985399999999961
+            ],
+            "estimate": 0.0009399999999999976
+          },
+          "operating_savings": {
+            "ci95": [
+              -0.002532543333333321,
+              -0.0009513516666666586
+            ],
+            "estimate": -0.0018086666666666624
+          }
+        }
+      ],
+      "tariff_minus_oracle": {
+        "ci95": [
+          0.031920000000000365,
+          0.04180000000000035
+        ],
+        "estimate": 0.03667000000000037
+      }
+    },
+    {
+      "capacity_kwh": 5.5,
+      "cells": [
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.00010830000000000006,
+              0.0005053999999999994
+            ],
+            "estimate": 0.0002887999999999997
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "operating_savings": {
+            "ci95": [
+              0.00010830000000000006,
+              0.0005053999999999994
+            ],
+            "estimate": 0.0002887999999999997
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.00011020000000000067,
+              0.0005661999999999998
+            ],
+            "estimate": 0.0003192
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              -2.08999999999997e-05,
+              9.12000000000006e-05
+            ],
+            "estimate": 3.040000000000033e-05
+          },
+          "operating_savings": {
+            "ci95": [
+              0.00011020000000000067,
+              0.0005661999999999998
+            ],
+            "estimate": 0.0003192
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.000112100000000001,
+              0.0006384000000000003
+            ],
+            "estimate": 0.00034960000000000037
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              -4.17999999999994e-05,
+              0.0001824000000000012
+            ],
+            "estimate": 6.080000000000066e-05
+          },
+          "operating_savings": {
+            "ci95": [
+              0.000112100000000001,
+              0.0006384000000000003
+            ],
+            "estimate": 0.00034960000000000037
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.00011400000000000077,
+              0.000722
+            ],
+            "estimate": 0.00038000000000000067
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              -6.269999999999911e-05,
+              0.00027360000000000177
+            ],
+            "estimate": 9.1200000000001e-05
+          },
+          "operating_savings": {
+            "ci95": [
+              0.00011400000000000077,
+              0.000722
+            ],
+            "estimate": 0.00038000000000000067
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              0.00011590000000000005,
+              0.0007942000000000013
+            ],
+            "estimate": 0.000410400000000001
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              -8.359999999999882e-05,
+              0.0003648000000000023
+            ],
+            "estimate": 0.00012160000000000129
+          },
+          "operating_savings": {
+            "ci95": [
+              0.00011590000000000005,
+              0.0007942000000000013
+            ],
+            "estimate": 0.000410400000000001
+          }
+        }
+      ],
+      "tariff_minus_oracle": {
+        "ci95": [
+          0.03125500000000066,
+          0.040852375000000676
+        ],
+        "estimate": 0.035910000000000664
+      }
+    },
+    {
+      "capacity_kwh": 6.0,
+      "cells": [
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              7.220000000000003e-05,
+              0.0007220000000000004
+            ],
+            "estimate": 0.0003610000000000002
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "operating_savings": {
+            "ci95": [
+              7.220000000000003e-05,
+              0.0007220000000000004
+            ],
+            "estimate": 0.0003610000000000002
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              9.880000000000006e-05,
+              0.0008360000000000004
+            ],
+            "estimate": 0.0004180000000000002
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              -2.6694999999999923e-05,
+              0.0001634000000000001
+            ],
+            "estimate": 5.7000000000000044e-05
+          },
+          "operating_savings": {
+            "ci95": [
+              9.880000000000006e-05,
+              0.0008360000000000004
+            ],
+            "estimate": 0.0004180000000000002
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              9.880000000000006e-05,
+              0.0009766000000000006
+            ],
+            "estimate": 0.00047500000000000027
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              -5.3389999999999846e-05,
+              0.0003268000000000002
+            ],
+            "estimate": 0.00011400000000000009
+          },
+          "operating_savings": {
+            "ci95": [
+              9.880000000000006e-05,
+              0.0009766000000000006
+            ],
+            "estimate": 0.00047500000000000027
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              7.600000000000004e-05,
+              0.0011400000000000006
+            ],
+            "estimate": 0.0005320000000000002
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              -8.008499999999976e-05,
+              0.0004902000000000003
+            ],
+            "estimate": 0.00017100000000000012
+          },
+          "operating_savings": {
+            "ci95": [
+              7.600000000000004e-05,
+              0.0011400000000000006
+            ],
+            "estimate": 0.0005320000000000002
+          }
+        },
+        {
+          "adjusted_bill_savings": {
+            "ci95": [
+              5.320000000000003e-05,
+              0.0012768000000000007
+            ],
+            "estimate": 0.0005890000000000002
+          },
+          "classification": "negligible",
+          "operating_gain_vs_random": {
+            "ci95": [
+              -0.00010677999999999975,
+              0.0006536000000000003
+            ],
+            "estimate": 0.00022800000000000007
+          },
+          "operating_savings": {
+            "ci95": [
+              5.320000000000003e-05,
+              0.0012768000000000007
+            ],
+            "estimate": 0.0005890000000000002
+          }
+        }
+      ],
+      "tariff_minus_oracle": {
+        "ci95": [
+          0.0001900000000004205,
+          0.0019000000000004096
+        ],
+        "estimate": 0.0009500000000004156
+      }
+    }
+  ],
+  "high_risk_days": 471,
+  "manifest": {
+    "alert_hours": [
+      16,
+      17
+    ],
+    "alert_levels": [
+      {
+        "p_alert": 0.37999999999999995,
+        "p_alert_high": 0.38,
+        "p_alert_low": 0.38,
+        "spike_risk_gap": 0.0
+      },
+      {
+        "p_alert": 0.38,
+        "p_alert_high": 0.52,
+        "p_alert_low": 0.32,
+        "spike_risk_gap": 0.1069609507640068
+      },
+      {
+        "p_alert": 0.38,
+        "p_alert_high": 0.66,
+        "p_alert_low": 0.26,
+        "spike_risk_gap": 0.2139219015280136
+      },
+      {
+        "p_alert": 0.38,
+        "p_alert_high": 0.8,
+        "p_alert_low": 0.2,
+        "spike_risk_gap": 0.3208828522920204
+      },
+      {
+        "p_alert": 0.38,
+        "p_alert_high": 0.94,
+        "p_alert_low": 0.14,
+        "spike_risk_gap": 0.4278438030560271
+      }
+    ],
+    "battery_base_config": {
+      "action_deltas_kwh": [
+        -2.0,
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "capacity_kwh": 6.0,
+      "charge_efficiency": 0.95,
+      "discharge_efficiency": 0.95,
+      "initial_soc_kwh": 3.0,
+      "max_charge_kw": 2.5,
+      "max_discharge_kw": 2.5,
+      "terminal_value_per_kwh": 0.2,
+      "wear_cost_per_kwh": 0.02
+    },
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 7913,
+    "capacities_kwh": [
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0
+    ],
+    "decision_tolerance": 0.01,
+    "pool": {
+      "days": 1500,
+      "name": "reserve_value",
+      "seed": 707,
+      "variants": [
+        "standard"
+      ]
+    },
+    "protocol": "paired-reserve-value-v1",
+    "rules": {
+      "reserve": {
+        "charge_below": 0.15,
+        "discharge_above": 0.25,
+        "reserve_kwh": 3.5
+      },
+      "tariff": {
+        "charge_below": 0.15,
+        "discharge_above": 0.25,
+        "reserve_kwh": 0.0
+      }
+    },
+    "scenario_config": {
+      "alert_probability_high": 0.8,
+      "alert_probability_low": 0.2,
+      "event_probability_high": 0.7,
+      "event_probability_low": 0.1,
+      "high_risk_probability": 0.3,
+      "load_spike_kwh": 1.0,
+      "noisy_alert_probability_high": 0.6,
+      "noisy_alert_probability_low": 0.4,
+      "price_spike": 0.3,
+      "strong_spike_multiplier": 1.5
+    },
+    "sha256": "507232ef4187652c3c5029a6cbadbe4f41adfec966cfb1aed1e171f59ad94689",
+    "spike_hours": [
+      18,
+      19
+    ]
+  },
+  "spike_days": 437
+}

@@ -41,14 +41,15 @@ but unnecessary reserves can raise the bill. We quantify this trade-off in a
 reproducible, single-household simulator with imperfect pre-spike alerts. We compare
 tariff rules, a perfect-foresight dynamic-programming bound, and a five-seed SARSA
 ablation crossing eligibility traces with an alert-conditioned reserve penalty.
-The tariff rule is nearly optimal with a 6\,kWh battery. In a separate comparison
-holding initial stored energy fixed, an alert-based rule with a 3.5\,kWh battery
-reduces the spike-day mean and 90th-percentile adjusted bill by \$0.169 and \$0.425
-per day, respectively, at a \$0.004 mean normal-day cost; the same rule provides
-no bill savings with 6\,kWh. Reserve shaping improves some SARSA comparisons but
-does not beat the reserve rule on spike days. A separate, post-hoc safeguard
-recovers discharge at 90.3\% of unsupported-price decisions on a newly frozen
-stress pool; no feasible discharge is available at the remaining decisions.
+In a 30-condition follow-up with the original spike timing, the fixed reserve
+rule saves 4.33 cents/day in all-day operating cost at 3.5\,kWh with the
+original alert and 2.34 cents/day with a random alert issued at the same rate.
+Thus, for this rule, predictive information accounts for about half the
+savings. At 4.5\,kWh only the two most
+informative signals clearly save more than one cent/day; at 5--6\,kWh
+all effects are within that band. Reserve shaping helps some SARSA
+comparisons but does not beat the reserve rule on spike days. A post-hoc
+fallback recovers discharge at 90.3\% of unsupported-price decisions.
 \end{abstract}
 
 \section{Introduction}
@@ -66,11 +67,11 @@ breaks when test prices enter an unseen bin. The controlled simulator holds
 the realizations fixed between policies, so the comparisons are not driven
 by different weather, demand profiles, or alert draws.
 
-\textbf{Main finding.} In these simulations, the simple tariff rule is
-already near the perfect-foresight bound when the battery has ample
-capacity. With less capacity, a useful alert makes reserving energy
-worthwhile: it lowers spike-day bills at a small normal-day cost.
-Adding SARSA does not reliably improve on the direct reserve rule.
+\textbf{Main finding.} On the original spike schedule, a fixed reserve
+reduces simulated costs at small capacities, even with random alerts.
+Predictive information adds savings. At 6\,kWh the tariff rule is near
+the perfect-foresight bound. Adding SARSA does not reliably improve on
+the direct reserve rule.
 
 \section{Background and Contributions}
 \textbf{Residential battery RL.}
@@ -103,9 +104,9 @@ holding and when learning helps or fails, not a new RL algorithm:
   \item A matched, two-factor SARSA experiment separates reward shaping
         from multi-step credit assignment. A tariff rule and an oracle
         show how much improvement is available in the first place.
-  \item A follow-up fixes initial energy and rule thresholds to isolate
-        the role of battery capacity. It quantifies missed-alert and
-        false-alarm costs rather than treating alerts as perfect.
+  \item A fixed-policy follow-up maps when a reserve pays off across
+        battery capacities and alert quality. A random alert fired at
+        the same rate isolates the value of predictive information.
   \item We identify an unsupported-price failure directly in action logs,
         then test a lightweight fallback on a separate, frozen stress
         pool without changing the learned policies.
@@ -138,7 +139,7 @@ The adjusted bill $B$ and operating cost $J$ are
 where $v=0.20$\,\$/kWh values remaining energy consistently and
 $w=0.02$\,\$/kWh is a throughput-based wear proxy, not a physical
 battery degradation model. We report $B$ for consumer-facing results
-and compare oracle optimality using $J$.
+and use $J$ for oracle headroom and the reserve-value grid.
 
 \subsection{Synthetic days and advance alerts}
 The base tariff is \$0.12/kWh from 00:00 to 07:00, \$0.20 until
@@ -332,6 +333,52 @@ delay; its near-optimality is specific to the original schedule.
   \label{fig:trace}
 \end{figure}
 
+\subsection{When is holding a reserve worth it?}
+We cross six capacities from 3.5 to 6\,kWh with five alert levels
+under the original spike schedule, holding initial energy and rule
+parameters fixed (Figure~\ref{fig:reserve_grid}). All levels have a
+38\% marginal alert rate, with high/low probabilities from random
+(0.38/0.38) through the original 0.80/0.20 to 0.94/0.14. The rules
+coincide without an alert, so we integrate over alert draws by weighting
+each forced-alert cost difference by the alert probability in that
+day's latent regime. Neither policy observes the regime. The random
+alert acts in the same window but conveys no day-specific spike information.
+
+Figure~\ref{fig:reserve_grid} shows 12 cells above the benefit threshold,
+17 within the band, and one inconclusive. At 3.5\,kWh the original signal
+saves 4.33 cents/day in operating cost (95\% CI 3.77--4.92), versus
+2.34 cents/day with a random alert (2.04--2.67). For this fixed reserve
+rule, the paired gain over a random alert is 1.98 cents/day (1.68--2.30).
+At 4.5\,kWh only the two strongest signals clear the benefit threshold;
+none clears the cost threshold anywhere in the grid. At 5--5.5\,kWh,
+the tariff rule still costs 3.6--3.7 cents/day more than the oracle,
+versus just 0.1 at 6\,kWh. This gap need not decrease monotonically
+for a fixed tariff rule. The preset one-cent/day band describes simulated
+effects, not economic viability in deployment. Cellwise intervals
+neither provide simultaneous coverage nor establish a sharp capacity threshold.
+
+Repricing the fixed trajectories under nine $(w,v)$ settings preserves
+the 3.5\,kWh original-alert benefit (3.81--4.84 cents/day), but the
+4.5\,kWh original alert clears the band in only five settings
+(Supplement A).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{reserve_value.pdf}
+  \caption{All-day operating-cost savings (tariff minus reserve, including
+    the wear proxy) on 1,500 independent test days. Both rules start at
+    $s_0=3$\,kWh, with fixed charge/discharge thresholds of
+    \$0.15/\$0.25 per kWh and a 3.5\,kWh target for the reserve rule.
+    Signal quality is the difference
+    in spike probability with versus without an alert, in percentage
+    points; the asterisk marks the original signal. Pointwise 95\%
+    paired day-bootstrap intervals wholly above 1 cent/day, below
+    $-1$ cent/day or within that band determine the legend categories;
+    all other cells are inconclusive. The bottom row is all-day
+    tariff-to-oracle headroom, also in cents/day.}
+  \label{fig:reserve_grid}
+\end{figure}
+
 \subsection{Unseen prices and a deployment fallback}
 At \$0.75/kWh in the original stress test, all learning arms idle
 at price-bearing spike hours (1,280 decisions per capacity).
@@ -359,10 +406,10 @@ Switching at the shock cannot undo earlier dispatch choices.
 This post-hoc extension is not part of the original factorial analysis.
 
 \section{Conclusion}
-The value of an early alert depends on headroom for improvement:
-reserving energy helps in the capacity-constrained case, but the
-simple tariff rule is nearly optimal at 6\,kWh on the original schedule. Reserve
-shaping does not consistently outperform a direct reserve rule.
+On the original schedule, reserving energy can reduce simulated costs
+at small capacities even without prediction. A stronger signal adds
+savings, but a small effect from this rule does not imply little room
+to improve on tariff. Reserve shaping does not consistently beat the rule.
 An explicit fallback can repair a specific tabular failure without
 changing supported trajectories. These synthetic single-household
 results are not estimates of real savings. Limited variation in event timing,
@@ -371,17 +418,18 @@ that does not detect load shifts or novelty within bins limit
 generalization.
 
 \paragraph{Reproducibility.}
-From the accompanying repository, \texttt{python reproduce.py}
-creates a fresh Python environment and an empty output directory,
-checks the frozen scenario manifests, and reruns ten seed-by-capacity
-blocks with four retained SARSA arms per block (40 models). Including
-validation candidates, the pipeline trains 80 models. It also reruns
-the follow-up experiments, the bootstrap, the support audit, and the
-figures, and checks outputs against the reference artifacts.
+\texttt{python reproduce.py} creates a fresh environment and output
+directory, checks the frozen manifests, and trains 80 SARSA models
+including validation candidates (40 retained across ten seed-by-capacity
+blocks). It reruns all follow-ups and figures and verifies the artifacts.
 
 \bibliographystyle{icml2026}
 \bibliography{references}
 
 \section*{Team Member Contributions}
 \ProjectContributions
+\ifdefined\IncludeCostAppendix
+  \onecolumn
+  \input{supplement_body}
+\fi
 \end{document}

@@ -1,0 +1,106 @@
+{
+  "alert_hours": [
+    16,
+    17
+  ],
+  "alert_levels": [
+    {
+      "p_alert": 0.37999999999999995,
+      "p_alert_high": 0.38,
+      "p_alert_low": 0.38,
+      "spike_risk_gap": 0.0
+    },
+    {
+      "p_alert": 0.38,
+      "p_alert_high": 0.52,
+      "p_alert_low": 0.32,
+      "spike_risk_gap": 0.1069609507640068
+    },
+    {
+      "p_alert": 0.38,
+      "p_alert_high": 0.66,
+      "p_alert_low": 0.26,
+      "spike_risk_gap": 0.2139219015280136
+    },
+    {
+      "p_alert": 0.38,
+      "p_alert_high": 0.8,
+      "p_alert_low": 0.2,
+      "spike_risk_gap": 0.3208828522920204
+    },
+    {
+      "p_alert": 0.38,
+      "p_alert_high": 0.94,
+      "p_alert_low": 0.14,
+      "spike_risk_gap": 0.4278438030560271
+    }
+  ],
+  "battery_base_config": {
+    "action_deltas_kwh": [
+      -2.0,
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "capacity_kwh": 6.0,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "initial_soc_kwh": 3.0,
+    "max_charge_kw": 2.5,
+    "max_discharge_kw": 2.5,
+    "terminal_value_per_kwh": 0.2,
+    "wear_cost_per_kwh": 0.02
+  },
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 7913,
+  "capacities_kwh": [
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0
+  ],
+  "decision_tolerance": 0.01,
+  "pool": {
+    "days": 1500,
+    "name": "reserve_value",
+    "seed": 707,
+    "variants": [
+      "standard"
+    ]
+  },
+  "protocol": "paired-reserve-value-v1",
+  "rules": {
+    "reserve": {
+      "charge_below": 0.15,
+      "discharge_above": 0.25,
+      "reserve_kwh": 3.5
+    },
+    "tariff": {
+      "charge_below": 0.15,
+      "discharge_above": 0.25,
+      "reserve_kwh": 0.0
+    }
+  },
+  "scenario_config": {
+    "alert_probability_high": 0.8,
+    "alert_probability_low": 0.2,
+    "event_probability_high": 0.7,
+    "event_probability_low": 0.1,
+    "high_risk_probability": 0.3,
+    "load_spike_kwh": 1.0,
+    "noisy_alert_probability_high": 0.6,
+    "noisy_alert_probability_low": 0.4,
+    "price_spike": 0.3,
+    "strong_spike_multiplier": 1.5
+  },
+  "sha256": "507232ef4187652c3c5029a6cbadbe4f41adfec966cfb1aed1e171f59ad94689",
+  "spike_hours": [
+    18,
+    19
+  ]
+}

@@ -11,9 +11,10 @@ DATA = (
     "summary.json", "episodes.csv.gz", "traces.json",
     "capacity_control.json", "capacity_control.csv", "support_audit.json",
     "deployment_comparison.json", "deployment_comparison.csv",
-    "day_bootstrap.json", "timing_sensitivity.json",
+    "day_bootstrap.json", "timing_sensitivity.json", "reserve_value.json", "cost_sensitivity.json",
 )
-FIGURES = ("figures/cost_tradeoff.pdf", "figures/learning_curves.pdf", "figures/example_trace.pdf")
+FIGURES = ("figures/cost_tradeoff.pdf", "figures/learning_curves.pdf", "figures/example_trace.pdf",
+           "figures/reserve_value.pdf")
 
 
 def _digest(path: Path) -> bytes:
