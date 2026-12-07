@@ -1,15 +1,16 @@
 \appendix
-\section{Cost-accounting sensitivity}
+
+\section{Cost-Accounting Sensitivity}
 
 \paragraph{Fixed trajectories and alternative costs.}
 We use the same 1,500 frozen base days and fixed rule parameters as in
-Figure 3. We cross three wear rates,
+Figure~2 of the main text. We cross three wear rates,
 $w\in\{0,0.02,0.04\}$ dollars per kWh of throughput, with three terminal
 energy values, $v\in\{0.10,0.20,0.30\}$ dollars per kWh of stored energy.
 The nominal setting is $(w,v)=(0.02,0.20)$. This is a post-hoc check around
 the nominal accounting assumptions, not a calibration to any household
-or battery. We do not retune either rule, retrain SARSA, or re-optimize
-the oracle under the alternative assumptions.
+or battery. We do not retune either rule, retrain RL policies, or
+re-optimize the oracle under the alternative assumptions.
 
 \paragraph{Repricing and uncertainty.}
 For each fixed tariff/forced-alert reserve pair on base day $d$, let
@@ -23,20 +24,19 @@ so operating-cost savings (positive means reserve costs less) are
 \]
 Without an alert the policies coincide. For each alert level we therefore
 multiply the forced-alert contrast by that level's alert probability
-conditional on the day's latent risk regime. We average over all base
-days, not just spike days. Gain over random subtracts the corresponding
-contrast at the 38\% random-alert level on each matched day. We use the
-same 10,000 paired whole-day bootstrap resamples as Figure 3; all 95\%
-intervals are pointwise. The $\pm 1$ cent/day band is a descriptive
-threshold in the simulator, not an adoption threshold.
+conditional on the day's latent risk regime and average over all 1,500
+base days. Gain over random subtracts the corresponding contrast at the
+38\% random-alert level on each matched day. We use the same 10,000 paired
+whole-day bootstrap resamples as Figure~2; all 95\% intervals are
+pointwise.
 
 \begin{center}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}rrcccc@{}}
 \toprule
-$w$ & $v$ & 3.5 kWh: original & 3.5 kWh: gain over random &
-4.5 kWh: original & Cells above band \\
+$w$ & $v$ & 3.5\,kWh: original & 3.5\,kWh: gain over random &
+4.5\,kWh: original & Cells above band \\
 \midrule
 0.00 & 0.10 & 3.81 [3.23, 4.41] & 2.08 [1.77, 2.40] & 0.70 [0.47, 0.94] & 8 \\
 0.00 & 0.20 & 4.24 [3.68, 4.84] & 2.00 [1.69, 2.32] & 1.13 [0.93, 1.36] & 11 \\
@@ -52,7 +52,7 @@ $w$ & $v$ & 3.5 kWh: original & 3.5 kWh: gain over random &
 \end{tabular}
 
 \smallskip
-\parbox{0.96\linewidth}{\textbf{Nine accounting settings.}
+\parbox{0.96\linewidth}{\textbf{Table A1 (Nine accounting settings).}
 $w$ and $v$ are in dollars per kWh; estimates and pointwise 95\%
 intervals are in cents/day. The final column counts intervals lying
 entirely above $+1$ cent/day, out of 30 cells per setting. Bold denotes
@@ -60,23 +60,201 @@ the nominal setting.}
 \end{center}
 
 \paragraph{Interpretation.}
-At 3.5 kWh, all five alert levels clear the band in all nine settings,
-and the original alert adds savings over random in every setting.
-At 4.5 kWh the original alert clears the band in five settings, is
-within it in one, and is inconclusive in three. At 5--6 kWh all
-intervals are within the band throughout. The small-capacity result
-persists under these assumptions, but the transition at intermediate
-capacities depends on accounting. This does not estimate real-world
-payback or the cost of obtaining alerts.
+At 3.5\,kWh, all five alert levels clear the band in all nine settings,
+and the original alert adds savings over random in every setting. Notice
+that increasing $v$ or $w$ raises total savings ($+0.43$\,cents/day per
+$+\$0.10$ in $v$) while lowering gain over random ($-0.08$\,cents/day per
+$+\$0.10$); Appendix~B proves both slopes analytically. At 4.5\,kWh the
+original alert clears the band in five settings, lies within it in one,
+and is inconclusive in three. At 5--6\,kWh all intervals remain within
+$\pm 1$\,cent/day.
 
-\paragraph{Reproduction.}
+\section{Proof and Numerical Verification of Proposition 1}
+
+\paragraph{Proof of Proposition 1.}
+\emph{Part 1 (Single-day identity).}
+Because alerts occur only at $t\in\{16,17\}$, $\pi_T$ and $\pi_R$ take
+identical actions for $t\in\{0,\dots,15\}$ and enter hour~16 with
+identical stored energy $s_{16}^T = s_{16}^R$. During $t\in\{16,\dots,20\}$,
+$p_t \ge p_{\mathrm{base}}=\$0.30 > 0.15$ and $\ge 0.25$, so neither rule
+charges: $a_t = -d_t \le 0$ with $d_t \ge 0$. During $t\in\{21,22,23\}$,
+$p_t = \$0.20\in(0.15,0.25)$, so both rules idle ($a_t=0$). Writing
+$\Delta d_t = d_t^R - d_t^T$, total discharge difference equals minus the
+end-of-day stranded energy difference:
+\[
+  \delta_{\mathrm{unspent},d}
+  := s_{24}^R - s_{24}^T
+  = \Big(s_{16}^R - \sum_{t=16}^{20} d_t^R\Big)
+    - \Big(s_{16}^T - \sum_{t=16}^{20} d_t^T\Big)
+  = -\sum_{t=16}^{20}\Delta d_t.
+\]
+Hence raw meter-bill savings are $M_d^T - M_d^R = \eta_d\sum_{t=16}^{20} p_t \Delta d_t$,
+terminal-adjustment savings are $v(s_{24}^R - s_{24}^T) = v\,\delta_{\mathrm{unspent},d}$,
+and throughput-wear savings are $w(Q_d^T - Q_d^R) = w\sum_{t=16}^{20}(d_t^T - d_t^R) = w\,\delta_{\mathrm{unspent},d}$.
+Substituting $p_t = p_{\mathrm{base}} + \Delta p\,\mathbf{1}_{P_d}\mathbf{1}\{t\in\{18,19\}\}$ yields
+\begin{align*}
+  \Delta J_d^{\mathrm{forced}}
+  &= \eta_d p_{\mathrm{base}}\sum_{t=16}^{20}\Delta d_t
+     + \eta_d\Delta p\,\mathbf{1}_{P_d}\big((d_{18}^R+d_{19}^R)-(d_{18}^T+d_{19}^T)\big)
+     + (v+w)\delta_{\mathrm{unspent},d} \\
+  &= \eta_d\Delta p\,\mathbf{1}_{P_d}\,\delta_{\mathrm{spike},d}
+     - (\eta_d p_{\mathrm{base}} - v - w)\,\delta_{\mathrm{unspent},d}.
+\end{align*}
+
+\emph{Part 2 (Expected savings and breakeven posterior).}
+Since $\pi_T$ and $\pi_R$ coincide when $A=0$, $\Delta J = \mathbf{1}\{A=1\}\Delta J^{\mathrm{forced}}$.
+Under the generator, $A \perp (E,\ell) \mid H$, baseline loads $\ell$ are
+independent of $(H,A,E)$, and conditional on $S=\{E\neq\mathrm{normal}\}$
+the spike type is uniform over $\{\mathrm{price},\mathrm{load},\mathrm{joint}\}$
+independently of $(H,A)$. Therefore
+$\mathbb{E}[\Delta J^{\mathrm{forced}}\mid A=1, S] = \mathbb{E}[\Delta J^{\mathrm{forced}}\mid S] =: g_S(C)$
+and
+$\mathbb{E}[\Delta J^{\mathrm{forced}}\mid A=1, \neg S] = \mathbb{E}[\Delta J^{\mathrm{forced}}\mid \neg S] = -\mu_{\mathrm{base}}u_0(C) =: -c_0(C)$.
+By the law of total expectation,
+\[
+  \mathbb{E}[\Delta J(C,A)]
+  = \Pr(A=1)\,\mathbb{E}[\Delta J^{\mathrm{forced}}\mid A=1]
+  = \bar{\alpha}\big[p_{S|A}g_S(C) - (1-p_{S|A})c_0(C)\big].
+\]
+Solving $\mathbb{E}[\Delta J(C,A)] > \tau$ for $p_{S|A}$ when $g_S(C)+c_0(C)>0$
+immediately gives $p_{S|A} > (c_0(C)+\tau/\bar{\alpha})/(g_S(C)+c_0(C)) = p_\tau^*(C)$.
+
+\emph{Part 3 (Linear Value of Information).}
+For a random alert at the same rate $\bar{\alpha}$, $p_{S|A}^{\mathrm{rand}} = p_S$.
+Subtracting gives $\mathrm{VoI}(C,A) = \bar{\alpha}(p_{S|A}-p_S)(g_S(C)+c_0(C))$.
+By total probability, $p_S = \bar{\alpha}p_{S|A} + (1-\bar{\alpha})p_{S|\neg A}$,
+so $p_{S|A} - p_S = (1-\bar{\alpha})(p_{S|A} - p_{S|\neg A}) = (1-\bar{\alpha})\Delta p_{\mathrm{gap}}$,
+yielding $\mathrm{VoI}(C,A) = \bar{\alpha}(1-\bar{\alpha})\Delta p_{\mathrm{gap}}(g_S(C)+c_0(C))$.
+
+\emph{Part 4 (Accounting slopes).}
+On fixed trajectories, $\delta_{\mathrm{spike},d}$ and $\delta_{\mathrm{unspent},d}$
+do not depend on $(w,v)$, while $\partial_v(-\mu_{\mathrm{base}}) = \partial_w(-\mu_{\mathrm{base}}) = +1$.
+Differentiating Part~1 and taking expectations gives
+$\partial_v\mathbb{E}[\Delta J] = \partial_w\mathbb{E}[\Delta J] = \bar{\alpha}\mathbb{E}[\delta_{\mathrm{unspent}}\mid A=1]$
+and $\partial_v(g_S+c_0) = \partial_w(g_S+c_0) = u_S - u_0$, proving the VoI slope. \hfill $\square$
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$C$ (kWh) & Max Id.\ Err. & $\bar{\delta}_{\mathrm{spike}|P}$ (kWh) & $u_0$ (kWh) & $u_S$ (kWh) & $g_S$ (\$) & $c_0$ (\$) & $p_0^*$ & $p_{1\mathrm{c}}^*$ \\
+\midrule
+3.5 & $2.0\times 10^{-15}$ & 1.373 & 0.171 & 0.053 & $+0.2574$ & $+0.0111$ & 4.1\%  & 13.9\% \\
+4.0 & $1.8\times 10^{-15}$ & 0.873 & 0.171 & 0.053 & $+0.1624$ & $+0.0111$ & 6.4\%  & 21.6\% \\
+4.5 & $1.8\times 10^{-15}$ & 0.451 & 0.171 & 0.053 & $+0.0824$ & $+0.0111$ & 11.9\% & 40.0\% \\
+5.0 & $1.8\times 10^{-15}$ & 0.030 & 0.171 & 0.053 & $+0.0023$ & $+0.0111$ & 82.6\% & 278.5\% \\
+5.5 & $1.8\times 10^{-15}$ & 0.015 & 0.000 & 0.000 & $+0.0029$ & $+0.0000$ & 0.0\%  & 915.1\% \\
+6.0 & $1.7\times 10^{-16}$ & 0.019 & 0.000 & 0.000 & $+0.0036$ & $+0.0000$ & 0.0\%  & 739.4\% \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.96\linewidth}{\textbf{Table A2 (Proposition 1 verification on 1,500 frozen days).}
+Computed by \texttt{python -B -m src.reserve\_theory} (\texttt{results/reserve\_theory.json}).
+Zero days exhibit $\delta_{\mathrm{unspent},d} < 0$ across all 9,000 trajectories.
+Max $|\text{Prop.\ 1} - \text{Empirical}|$ across all 30 cells of Figure~2 is 0.155\,cents/day.}
+\end{center}
+
+\section{Additional Diagnostics, Learning Curves, and Capacity-Only RL Control}
+
+Figure~A1 displays the full 50-epoch tabular SARSA exploratory operating-cost
+curves alongside the 20-epoch Continuous Double DQN validation curves across
+both battery settings. Figure~A2 shows the original 8-epoch 2$\times$2 SARSA
+normal-mean vs.\ spike-P90 trade-off, and Figure~A3 illustrates the hourly
+dispatch mechanism on the pre-specified first alerted joint-spike test day
+(\texttt{test-0002/standard}).
+
+\begin{center}
+  \includegraphics[width=0.94\textwidth]{convergence_appendix.pdf}
+  \parbox{0.96\linewidth}{\smallskip\small\textbf{Figure A1.}
+  Top: 50-epoch tabular SARSA exploratory operating cost (5-seed mean $\pm$ 1 SD;
+  dotted vertical line marks epoch~8). Bottom: 20-epoch Continuous Double DQN
+  validation operating-cost score, showing rapid convergence within 5--15 epochs.}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=0.90\textwidth]{cost_tradeoff.pdf}
+  \parbox{0.96\linewidth}{\smallskip\small\textbf{Figure A2.}
+  Original 8-epoch held-out regular test trade-off: normal-day mean and spike-day
+  P90 adjusted-bill differences relative to the tariff rule (negative is cheaper).
+  Reserve-rule bars show 95\% paired bootstrap intervals; SARSA bars show 1 SD
+  across five seeds.}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=0.43\textwidth]{example_trace.pdf}
+  \parbox{0.96\linewidth}{\smallskip\small\textbf{Figure A3.}
+  Original 3.5\,kWh sensitivity: first correctly alerted joint-spike test day
+  (\texttt{test-0002/standard}, seed~11 for 8-epoch SARSA). Shaded region marks
+  the alert window (hours 16--17).}
+\end{center}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method ($C=3.5$\,kWh, matched $s_0=3.0$\,kWh) & Normal vs.\ Tariff & Spike vs.\ Tariff & All-Day Op.\ Cost & Strong Spike (\$0.75) \\
+\midrule
+Tariff rule (ref.) & \$0.0000 & \$0.0000 & 4.9571 & \$0.0000 \\
+Reserve rule (3.5\,kWh) & $+0.0039$ & $-0.1688$ & 4.9153 & $-0.2668$ \\
+SARSA 50ep ($\lambda=0$, off) & $+0.0030\pm 0.003$ & $-0.1925\pm 0.022$ & 4.9088 & $+0.510\pm 0.009$ \\
+SARSA 50ep ($\lambda=.6$, off) & $+0.0169\pm 0.020$ & $-0.1668\pm 0.049$ & 4.9341 & $+0.521\pm 0.017$ \\
+SARSA 50ep ($\lambda=0$, on) & $+0.0031\pm 0.003$ & $-0.2161\pm 0.022$ & 4.9025 & $+0.527\pm 0.018$ \\
+SARSA 50ep ($\lambda=.6$, on) & $+0.0097\pm 0.014$ & $-0.2007\pm 0.025$ & 4.9168 & $+0.526\pm 0.018$ \\
+\textbf{DQN 20ep (reserve off)} & $\mathbf{+0.0000\pm 0.000}$ & $\mathbf{-0.2313\pm 0.000}$ & \textbf{4.8970} & $\mathbf{-0.3762\pm 0.000}$ \\
+\textbf{DQN 20ep (reserve on)} & $\mathbf{+0.0000\pm 0.000}$ & $\mathbf{-0.2313\pm 0.000}$ & \textbf{4.8970} & $\mathbf{-0.3762\pm 0.000}$ \\
+\emph{Offline DP Oracle (bound)} & \emph{+0.0000} & \emph{$-$0.2313} & \emph{4.8970} & \emph{$-$0.3762} \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\parbox{0.96\linewidth}{\textbf{Table A3 (Capacity-only RL control at matched $s_0=3.0$\,kWh).}
+Five-seed mean $\pm$ SD from \texttt{results/capacity\_control\_rl.json}. Eliminating
+initial-SoC differences confirms that both 50-epoch SARSA and Continuous Double DQN
+retain their full small-battery advantage (with both DQN arms matching the exact oracle
+with zero seed variance).}
+\end{center}
+
+\section{Complete MDP Specification, Hyperparameters, and Reproduction}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{0.70\linewidth}@{}}
+\toprule
+Component & Exact Specification \\
+\midrule
+Battery physics & $C\in\{6.0, 3.5\}$\,kWh, $s_0\in\{3.0, 1.5\}$\,kWh, power limit $2.5$\,kW, $\eta_c=\eta_d=0.95$, no export \\
+Action set $\mathcal{A}$ & $\{-2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0\}$\,kWh (stored-energy delta); idle always feasible \\
+Accounting & Terminal value $v=\$0.20$/kWh; linear wear proxy $w=\$0.02$/kWh; discount $\gamma=1.0$ \\
+Base tariff (\$/kWh) & $0.12$ (hours 0--6), $0.20$ (7--15), $0.30$ (16--20), $0.20$ (21--23) \\
+Base load (kWh, 0--23) & $(0.5,0.4,0.4,0.4,0.5,0.6,0.8,1.2,1.1,0.8,0.7,0.7,0.9,0.8,0.8,0.9,1.3,1.6,2.0,1.8,1.4,1.1,0.8,0.6)$ \\
+Risk / alert / spikes & $\Pr(H{=}1)=0.30$; $\Pr(A|H)=0.80/0.20$ (hours 16--17); $\Pr(S|H)=0.70/0.10$ (hours 18--19: $+\$0.30$, $+1$\,kWh) \\
+Frozen data splits & Train: 1,200 (seed 101); Val: 300 (202); Test: 500 (303); Stress: $200\times 3$ (404); Deployment: $500\times 2$ (505) \\
+Tabular SARSA($\lambda$) & Price bins $(0.15,0.25,0.45,0.65)$; load bins $(0.475,0.95,1.90,2.85)$; SoC 0.5\,kWh grid; $\alpha\in\{0.08,0.16\}$, $\lambda\in\{0,0.6\}$, $(s_{\min},\beta)\in\{(2.5,0.04),(3.5,0.10)\}$, $\epsilon: 0.25\to 0.05$ over 8 or 50 epochs \\
+Continuous Double DQN & State $\phi(o_t)\in\mathbb{R}^{31}$ (24h one-hot + $[s_t/C, s_t/6, p_t/0.30, \ell_t/2.0]$ + 3 alert one-hot); MLP $31\to 128\to 128\to 7$ (ReLU); Adam ($\mathrm{lr}: 10^{-3}\to 10^{-4}$ cosine); Huber loss; grad clip 5.0; replay buffer 60,000; batch 256; 40-day lockstep rollouts; 40 updates/batch; $\tau=0.01$; $\epsilon: 0.25\to 0.02$; 20 epochs \\
+Training seeds & $\{11, 23, 37, 53, 71\}$ (identical across SARSA 8ep, SARSA 50ep, DQN 20ep, and capacity-only RL) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.96\linewidth}{\textbf{Table A4 (Complete experimental specification).}
+All splits and manifests are verified by SHA-256 hashes before training or evaluation.}
+\end{center}
+
+\paragraph{Code repository and reproduction.}
 \begingroup\raggedright
-From the repository root, run \verb|python -B -m src.cost_sensitivity|.
-The script checks \nolinkurl{reserve_value_manifest.json} and writes
-\nolinkurl{results/cost_sensitivity.json} with all 270 cells, including
-estimates and intervals. The nominal row matches
-\nolinkurl{results/reserve_value.json} to floating-point precision.
-\texttt{python reproduce.py} rebuilds and checks these outputs and the
-main experiments in a fresh environment. The repository README indexes
-the data splits, SARSA settings, and other follow-up artifacts.\par
+All source code, frozen manifests, unit tests (43 tests), and experiment scripts
+are publicly available at:
+\url{https://github.com/jl7545-byte/rl-project.git}.
+From the repository root, run \verb|python reproduce.py| to rebuild and verify
+all pure-Python stdlib artifacts (including \verb|src.reserve_theory| and
+\verb|src.sarsa_convergence|), or \verb|python reproduce.py --with-dqn| (Python
+3.10+ with PyTorch, \verb|requirements-dqn.txt|) to additionally reproduce the
+5-seed Continuous Double DQN (\verb|results/dqn_results.json|), matched
+capacity-only RL controls (\verb|results/capacity_control_rl.json|), and all
+six PDF figures.\par
 \endgroup

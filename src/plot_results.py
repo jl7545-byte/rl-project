@@ -149,6 +149,129 @@ def _reserve_grid(grid, out):
     _save(fig, out / "reserve_value.pdf", tight=False)
 
 
+def _convergence_and_ood(convergence, dqn, deployment, out):
+    """Two-panel figure: (a) 3.5 kWh greedy convergence; (b) OOD $0.75/kWh price shock."""
+    fig, (conv_ax, ood_ax) = plt.subplots(
+        1, 2, figsize=(7.1, 2.75), layout="constrained", gridspec_kw={"width_ratios": [1.15, 1.0]}
+    )
+
+    # Panel (a): 3.5 kWh greedy test spike-day bill vs. tariff across epochs 1..50
+    st_conv = convergence["settings"]["small_battery"]
+    t_spk = st_conv["cohorts"]["test/spike"]["metrics"]["tariff"]["adjusted_bill_mean"]["mean"]
+    r_spk = st_conv["cohorts"]["test/spike"]["metrics"]["reserve_rule"]["adjusted_bill_mean"]["mean"] - t_spk
+    dqn_st = dqn["settings"]["small_battery"]
+    dqn_on_spk = dqn_st["cohorts"]["test/spike"]["contrasts"]["dqn_reserve_on_vs_tariff"]["adjusted_bill_mean_delta"]["mean"]
+
+    for (policy, label), color in zip(GROUPS, COLORS, strict=True):
+        snaps = st_conv["milestones"][policy]
+        xs = [s["epoch"] for s in snaps]
+        ys = [s["test_spike_adj_mean"]["mean"] - t_spk for s in snaps]
+        sds = [s["test_spike_adj_mean"]["sd"] for s in snaps]
+        conv_ax.plot(xs, ys, color=color, marker="o", markersize=2.8, linewidth=1.2, label=f"SARSA {label}")
+        conv_ax.fill_between(
+            xs, [y - s for y, s in zip(ys, sds, strict=True)],
+            [y + s for y, s in zip(ys, sds, strict=True)], color=color, alpha=0.10,
+        )
+
+    conv_ax.axhline(0.0, color="0.55", linestyle=":", linewidth=0.9)
+    conv_ax.axhline(r_spk, color="#CC79A7", linestyle="--", linewidth=1.2, label="Reserve rule (-$0.169)")
+    conv_ax.axhline(dqn_on_spk, color="#56B4E9", linestyle="-.", linewidth=1.3, label="DQN 20ep / Oracle (-$0.231)")
+    conv_ax.axvline(8, color="0.65", linestyle=":", linewidth=0.9)
+    conv_ax.text(8.8, 0.34, "8 ep", fontsize=7, color="0.4")
+    conv_ax.set(
+        title="(a) 3.5 kWh convergence (spike days)",
+        xlabel="SARSA training epoch",
+        ylabel="Spike bill vs. tariff ($/day)",
+        xlim=(0, 52),
+        ylim=(-0.28, 0.45),
+    )
+    conv_ax.legend(frameon=False, fontsize=6.4, loc="upper right", ncol=1)
+
+    # Panel (b): Unseen $0.75/kWh deployment pool (84 affected days, negative is cheaper)
+    labels = ("6 kWh", "3.5 kWh")
+    raw_vals, fb_vals, dqn_vals = [], [], []
+    for setting in ("main", "small_battery"):
+        dep_arm = deployment["settings"][setting]["lambda_positive_reserve_on"]["strong_price"]["contrasts"]
+        fb_vs_tar = dep_arm["fallback_vs_tariff"]["adjusted_bill_mean_delta"]["mean"]
+        fb_vs_orig = dep_arm["fallback_vs_original"]["adjusted_bill_mean_delta"]["mean"]
+        raw_vals.append(fb_vs_tar - fb_vs_orig)
+        fb_vals.append(fb_vs_tar)
+        dqn_vals.append(
+            dqn["settings"][setting]["deployment_price_shock"]["dqn_reserve_on"]["vs_tariff"]["adjusted_bill_mean_delta"]["mean"]
+        )
+
+    x_pos = [0.0, 1.0]
+    width = 0.24
+    b1 = ood_ax.bar([x - width for x in x_pos], raw_vals, width=width, color="#D55E00", label="SARSA (0% disch.)")
+    b2 = ood_ax.bar(x_pos, fb_vals, width=width, color="#E69F00", label="SARSA + Fallback (90.3%)")
+    b3 = ood_ax.bar([x + width for x in x_pos], dqn_vals, width=width, color="#0072B2", label="DQN, no fallback (100%)")
+    ood_ax.axhline(0.0, color="0.4", linestyle="--", linewidth=0.9)
+    for bars in (b1, b2, b3):
+        for bar in bars:
+            h = bar.get_height()
+            offset = 0.04 if h >= 0 else -0.05
+            ood_ax.text(
+                bar.get_x() + bar.get_width() / 2, h + offset, f"{h:+.2f}",
+                ha="center", va="bottom" if h >= 0 else "top", fontsize=6.6,
+            )
+    ood_ax.set(
+        title="(b) Unseen $0.75/kWh price shock",
+        ylabel="Affected-day bill vs. tariff ($/day)",
+        xticks=x_pos,
+        xticklabels=labels,
+        ylim=(-0.92, 2.20),
+    )
+    ood_ax.legend(frameon=False, fontsize=6.6, loc="upper right")
+    _save(fig, out / "convergence_and_ood.pdf")
+
+
+def _convergence_appendix(convergence, dqn, out):
+    """Appendix figure: 50-epoch SARSA exploratory cost and 20-epoch DQN validation curves."""
+    fig, axes = plt.subplots(2, 2, figsize=(7.1, 4.4), layout="constrained")
+    for col, (setting, title) in enumerate(SETTINGS):
+        # Top row: 50-epoch SARSA exploratory operating cost
+        ax_top = axes[0, col]
+        for (policy, label), color in zip(GROUPS, COLORS, strict=True):
+            curve = convergence["settings"][setting]["curves"][policy]
+            xs = [p["epoch"] for p in curve]
+            ys = [p["mean_operating_cost"]["mean"] for p in curve]
+            sds = [p["mean_operating_cost"]["sd"] for p in curve]
+            ax_top.plot(xs, ys, color=color, linewidth=1.1, label=label)
+            ax_top.fill_between(
+                xs, [y - s for y, s in zip(ys, sds, strict=True)],
+                [y + s for y, s in zip(ys, sds, strict=True)], color=color, alpha=0.12,
+            )
+        short = "6 kWh" if setting == "main" else "3.5 kWh"
+        ax_top.axvline(8, color="0.65", linestyle=":", linewidth=0.9)
+        ax_top.set(title=f"SARSA 50-epoch ({short})", xlabel="Epoch")
+        if col == 0:
+            ax_top.set_ylabel("Exploratory op. cost ($/day)")
+        if col == 1:
+            ax_top.legend(frameon=False, fontsize=7.5, loc="upper right")
+
+        # Bottom row: 20-epoch Continuous Double DQN validation score
+        ax_bot = axes[1, col]
+        for arm, label, color in (
+            ("dqn_reserve_off", "DQN reserve off", "#0072B2"),
+            ("dqn_reserve_on", "DQN reserve on", "#009E73"),
+        ):
+            curve = dqn["settings"][setting]["curves"][arm]
+            xs = [p["epoch"] for p in curve]
+            ys = [p["validation_score"]["mean"] for p in curve]
+            sds = [p["validation_score"]["sd"] for p in curve]
+            ax_bot.plot(xs, ys, color=color, marker=".", markersize=3.5, linewidth=1.2, label=label)
+            ax_bot.fill_between(
+                xs, [y - s for y, s in zip(ys, sds, strict=True)],
+                [y + s for y, s in zip(ys, sds, strict=True)], color=color, alpha=0.14,
+            )
+        ax_bot.set(title=f"Double DQN ({short})", xlabel="Epoch", xticks=[1, 5, 10, 15, 20])
+        if col == 0:
+            ax_bot.set_ylabel("Validation op. cost ($/day)")
+        if col == 1:
+            ax_bot.legend(frameon=False, fontsize=7.5, loc="upper right")
+    _save(fig, out / "convergence_appendix.pdf")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results"))
@@ -167,6 +290,15 @@ def main():
     _cost_comparison(summary, bootstrap, out)
     _learning_curves(summary, out)
     _example_trace(traces, out)
+    conv_path = args.results / "sarsa_convergence.json"
+    dqn_path = args.results / "dqn_results.json"
+    dep_path = args.results / "deployment_comparison.json"
+    if conv_path.is_file() and dqn_path.is_file() and dep_path.is_file():
+        conv = json.loads(conv_path.read_text(encoding="utf-8"))
+        dqn = json.loads(dqn_path.read_text(encoding="utf-8"))
+        dep = json.loads(dep_path.read_text(encoding="utf-8"))
+        _convergence_and_ood(conv, dqn, dep, out)
+        _convergence_appendix(conv, dqn, out)
 
 
 if __name__ == "__main__":

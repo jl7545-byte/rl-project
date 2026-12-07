@@ -16,6 +16,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, help="New or empty results directory; default: a new temporary directory.")
     parser.add_argument("--jobs", type=int, default=min(5, os.cpu_count() or 1))
     parser.add_argument("--exact-figures", action="store_true", help="Require byte-identical PDFs.")
+    parser.add_argument("--with-dqn", action="store_true", help="Also rerun PyTorch DQN and capacity-only RL studies.")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive.")
@@ -42,10 +43,18 @@ def main() -> None:
         run("-B", "-m", "src.day_bootstrap", "--results", str(output))
         run("-B", "-m", "src.timing_sensitivity", "--out", str(output))
         run("-B", "-m", "src.reserve_value", "--out", str(output))
+        run("-B", "-m", "src.reserve_theory", "--out", str(output))
         run("-B", "-m", "src.cost_sensitivity", "--out", str(output))
+        run("-B", "-m", "src.sarsa_convergence", "--out", str(output), "--jobs", str(args.jobs))
+        if args.with_dqn:
+            run("-m", "pip", "install", "-r", "requirements-dqn.txt")
+            run("-B", "-m", "src.dqn", "--out", str(output), "--jobs", str(args.jobs))
+            run("-B", "-m", "src.capacity_control_rl", "--out", str(output), "--jobs", str(args.jobs))
         run("-m", "pip", "install", "-r", "requirements-figures.txt")
         run("-B", "-m", "src.plot_results", "--results", str(output))
-        flags = ("--exact-figures",) if args.exact_figures else ()
+        flags = list(("--exact-figures",) if args.exact_figures else ())
+        if args.with_dqn:
+            flags.append("--with-dqn")
         run("-B", "-m", "src.verify_reproduction", str(output), *flags)
 
 

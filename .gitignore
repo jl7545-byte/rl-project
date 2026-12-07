@@ -1,7 +1,10 @@
 __pycache__/
 results/checkpoints/
+results/dqn_checkpoints/
 results/*.tmp
 .venv/
+Final Project - 2026.pdf
+Sample-Paper-for-Final-Project (1).pdf
 report/*.aux
 report/*.bbl
 report/*.blg

@@ -1,0 +1,742 @@
+{
+  "alert_levels": [
+    {
+      "p_alert": 0.37999999999999995,
+      "p_alert_high": 0.38,
+      "p_alert_low": 0.38,
+      "posterior_spike_prob": 0.27999999999999997,
+      "spike_risk_gap": 0.0
+    },
+    {
+      "p_alert": 0.38,
+      "p_alert_high": 0.52,
+      "p_alert_low": 0.32,
+      "posterior_spike_prob": 0.3463157894736842,
+      "spike_risk_gap": 0.1069609507640068
+    },
+    {
+      "p_alert": 0.38,
+      "p_alert_high": 0.66,
+      "p_alert_low": 0.26,
+      "posterior_spike_prob": 0.4126315789473684,
+      "spike_risk_gap": 0.2139219015280136
+    },
+    {
+      "p_alert": 0.38,
+      "p_alert_high": 0.8,
+      "p_alert_low": 0.2,
+      "posterior_spike_prob": 0.4789473684210526,
+      "spike_risk_gap": 0.3208828522920204
+    },
+    {
+      "p_alert": 0.38,
+      "p_alert_high": 0.94,
+      "p_alert_low": 0.14,
+      "posterior_spike_prob": 0.5452631578947368,
+      "spike_risk_gap": 0.4278438030560271
+    }
+  ],
+  "capacities": [
+    {
+      "breakeven_posterior_p_star": 0.04133884444927983,
+      "c_0_dollars_per_day": 0.011098306679209819,
+      "capacity_kwh": 3.5,
+      "g_S_dollars_per_day": 0.2573733167312304,
+      "levels": [
+        {
+          "d_savings_dv_or_dw": 0.052308154473309686,
+          "d_voi_dv_or_dw": -0.0,
+          "p_alert_high": 0.38,
+          "p_alert_low": 0.38,
+          "posterior_spike_prob": 0.27999999999999997,
+          "predicted_operating_savings": 0.0243480241927711,
+          "predicted_voi_vs_random": 0.0,
+          "spike_risk_gap": 0.0
+        },
+        {
+          "d_savings_dv_or_dw": 0.049330041729985286,
+          "d_voi_dv_or_dw": -0.0029781127433244087,
+          "p_alert_high": 0.52,
+          "p_alert_low": 0.32,
+          "posterior_spike_prob": 0.3463157894736842,
+          "predicted_operating_savings": 0.031113509102714196,
+          "predicted_voi_vs_random": 0.0067654849099430935,
+          "spike_risk_gap": 0.1069609507640068
+        },
+        {
+          "d_savings_dv_or_dw": 0.04635192898666087,
+          "d_voi_dv_or_dw": -0.0059562254866488175,
+          "p_alert_high": 0.66,
+          "p_alert_low": 0.26,
+          "posterior_spike_prob": 0.4126315789473684,
+          "predicted_operating_savings": 0.03787899401265729,
+          "predicted_voi_vs_random": 0.013530969819886187,
+          "spike_risk_gap": 0.2139219015280136
+        },
+        {
+          "d_savings_dv_or_dw": 0.04337381624333647,
+          "d_voi_dv_or_dw": -0.008934338229973226,
+          "p_alert_high": 0.8,
+          "p_alert_low": 0.2,
+          "posterior_spike_prob": 0.4789473684210526,
+          "predicted_operating_savings": 0.04464447892260038,
+          "predicted_voi_vs_random": 0.020296454729829282,
+          "spike_risk_gap": 0.3208828522920204
+        },
+        {
+          "d_savings_dv_or_dw": 0.040395703500012065,
+          "d_voi_dv_or_dw": -0.011912450973297632,
+          "p_alert_high": 0.94,
+          "p_alert_low": 0.14,
+          "posterior_spike_prob": 0.5452631578947368,
+          "predicted_operating_savings": 0.05140996383254347,
+          "predicted_voi_vs_random": 0.027061939639772367,
+          "spike_risk_gap": 0.4278438030560271
+        }
+      ],
+      "max_identity_error": 1.9984014443252818e-15,
+      "mean_shifted_discharge_price_spikes_kwh": 1.372578859988932,
+      "mean_unspent_normal_kwh": 0.17074317968015051,
+      "mean_unspent_spike_kwh": 0.052564102564102565,
+      "negative_unspent_days": 0,
+      "one_cent_threshold_posterior_p_1c": 0.13935959293431643
+    },
+    {
+      "breakeven_posterior_p_star": 0.06397764926054086,
+      "c_0_dollars_per_day": 0.011098306679209769,
+      "capacity_kwh": 4.0,
+      "g_S_dollars_per_day": 0.16237331673123037,
+      "levels": [
+        {
+          "d_savings_dv_or_dw": 0.052308154473309686,
+          "d_voi_dv_or_dw": -0.0,
+          "p_alert_high": 0.38,
+          "p_alert_low": 0.38,
+          "posterior_spike_prob": 0.27999999999999997,
+          "predicted_operating_savings": 0.014240024192771115,
+          "predicted_voi_vs_random": 0.0,
+          "spike_risk_gap": 0.0
+        },
+        {
+          "d_savings_dv_or_dw": 0.049330041729985286,
+          "d_voi_dv_or_dw": -0.0029781127433244087,
+          "p_alert_high": 0.52,
+          "p_alert_low": 0.32,
+          "posterior_spike_prob": 0.3463157894736842,
+          "predicted_operating_savings": 0.01861150910271421,
+          "predicted_voi_vs_random": 0.004371484909943092,
+          "spike_risk_gap": 0.1069609507640068
+        },
+        {
+          "d_savings_dv_or_dw": 0.04635192898666087,
+          "d_voi_dv_or_dw": -0.0059562254866488175,
+          "p_alert_high": 0.66,
+          "p_alert_low": 0.26,
+          "posterior_spike_prob": 0.4126315789473684,
+          "predicted_operating_savings": 0.022982994012657305,
+          "predicted_voi_vs_random": 0.008742969819886185,
+          "spike_risk_gap": 0.2139219015280136
+        },
+        {
+          "d_savings_dv_or_dw": 0.04337381624333647,
+          "d_voi_dv_or_dw": -0.008934338229973226,
+          "p_alert_high": 0.8,
+          "p_alert_low": 0.2,
+          "posterior_spike_prob": 0.4789473684210526,
+          "predicted_operating_savings": 0.02735447892260039,
+          "predicted_voi_vs_random": 0.013114454729829278,
+          "spike_risk_gap": 0.3208828522920204
+        },
+        {
+          "d_savings_dv_or_dw": 0.040395703500012065,
+          "d_voi_dv_or_dw": -0.011912450973297632,
+          "p_alert_high": 0.94,
+          "p_alert_low": 0.14,
+          "posterior_spike_prob": 0.5452631578947368,
+          "predicted_operating_savings": 0.03172596383254348,
+          "predicted_voi_vs_random": 0.017485939639772366,
+          "spike_risk_gap": 0.4278438030560271
+        }
+      ],
+      "max_identity_error": 1.7763568394002505e-15,
+      "mean_shifted_discharge_price_spikes_kwh": 0.8725788599889319,
+      "mean_unspent_normal_kwh": 0.17074317968015051,
+      "mean_unspent_spike_kwh": 0.052564102564102565,
+      "negative_unspent_days": 0,
+      "one_cent_threshold_posterior_p_1c": 0.2156784805337924
+    },
+    {
+      "breakeven_posterior_p_star": 0.11875893559857123,
+      "c_0_dollars_per_day": 0.01109830667920978,
+      "capacity_kwh": 4.5,
+      "g_S_dollars_per_day": 0.08235408596199963,
+      "levels": [
+        {
+          "d_savings_dv_or_dw": 0.052308154473309686,
+          "d_voi_dv_or_dw": -0.0,
+          "p_alert_high": 0.38,
+          "p_alert_low": 0.38,
+          "posterior_spike_prob": 0.27999999999999997,
+          "predicted_operating_savings": 0.005725978038924963,
+          "predicted_voi_vs_random": 0.0,
+          "spike_risk_gap": 0.0
+        },
+        {
+          "d_savings_dv_or_dw": 0.049330041729985286,
+          "d_voi_dv_or_dw": -0.0029781127433244087,
+          "p_alert_high": 0.52,
+          "p_alert_low": 0.32,
+          "posterior_spike_prob": 0.3463157894736842,
+          "predicted_operating_savings": 0.008080978333483441,
+          "predicted_voi_vs_random": 0.0023550002945584773,
+          "spike_risk_gap": 0.1069609507640068
+        },
+        {
+          "d_savings_dv_or_dw": 0.04635192898666087,
+          "d_voi_dv_or_dw": -0.0059562254866488175,
+          "p_alert_high": 0.66,
+          "p_alert_low": 0.26,
+          "posterior_spike_prob": 0.4126315789473684,
+          "predicted_operating_savings": 0.010435978628041917,
+          "predicted_voi_vs_random": 0.004710000589116955,
+          "spike_risk_gap": 0.2139219015280136
+        },
+        {
+          "d_savings_dv_or_dw": 0.04337381624333647,
+          "d_voi_dv_or_dw": -0.008934338229973226,
+          "p_alert_high": 0.8,
+          "p_alert_low": 0.2,
+          "posterior_spike_prob": 0.4789473684210526,
+          "predicted_operating_savings": 0.012790978922600395,
+          "predicted_voi_vs_random": 0.007065000883675432,
+          "spike_risk_gap": 0.3208828522920204
+        },
+        {
+          "d_savings_dv_or_dw": 0.040395703500012065,
+          "d_voi_dv_or_dw": -0.011912450973297632,
+          "p_alert_high": 0.94,
+          "p_alert_low": 0.14,
+          "posterior_spike_prob": 0.5452631578947368,
+          "predicted_operating_savings": 0.01514597921715887,
+          "predicted_voi_vs_random": 0.009420001178233906,
+          "spike_risk_gap": 0.4278438030560271
+        }
+      ],
+      "max_identity_error": 1.7763568394002505e-15,
+      "mean_shifted_discharge_price_spikes_kwh": 0.4514250138350858,
+      "mean_unspent_normal_kwh": 0.17074317968015051,
+      "mean_unspent_spike_kwh": 0.052564102564102565,
+      "negative_unspent_days": 0,
+      "one_cent_threshold_posterior_p_1c": 0.40035460939494044
+    },
+    {
+      "breakeven_posterior_p_star": 0.8261872212200976,
+      "c_0_dollars_per_day": 0.01109830667920975,
+      "capacity_kwh": 5.0,
+      "g_S_dollars_per_day": 0.002334855192768834,
+      "levels": [
+        {
+          "d_savings_dv_or_dw": 0.052308154473309686,
+          "d_voi_dv_or_dw": -0.0,
+          "p_alert_high": 0.38,
+          "p_alert_low": 0.38,
+          "posterior_spike_prob": 0.27999999999999997,
+          "predicted_operating_savings": -0.0027880681149211827,
+          "predicted_voi_vs_random": 0.0,
+          "spike_risk_gap": 0.0
+        },
+        {
+          "d_savings_dv_or_dw": 0.049330041729985286,
+          "d_voi_dv_or_dw": -0.0029781127433244087,
+          "p_alert_high": 0.52,
+          "p_alert_low": 0.32,
+          "posterior_spike_prob": 0.3463157894736842,
+          "predicted_operating_savings": -0.0024495524357473234,
+          "predicted_voi_vs_random": 0.0003385156791738604,
+          "spike_risk_gap": 0.1069609507640068
+        },
+        {
+          "d_savings_dv_or_dw": 0.04635192898666087,
+          "d_voi_dv_or_dw": -0.0059562254866488175,
+          "p_alert_high": 0.66,
+          "p_alert_low": 0.26,
+          "posterior_spike_prob": 0.4126315789473684,
+          "predicted_operating_savings": -0.002111036756573463,
+          "predicted_voi_vs_random": 0.0006770313583477208,
+          "spike_risk_gap": 0.2139219015280136
+        },
+        {
+          "d_savings_dv_or_dw": 0.04337381624333647,
+          "d_voi_dv_or_dw": -0.008934338229973226,
+          "p_alert_high": 0.8,
+          "p_alert_low": 0.2,
+          "posterior_spike_prob": 0.4789473684210526,
+          "predicted_operating_savings": -0.001772521077399603,
+          "predicted_voi_vs_random": 0.0010155470375215812,
+          "spike_risk_gap": 0.3208828522920204
+        },
+        {
+          "d_savings_dv_or_dw": 0.040395703500012065,
+          "d_voi_dv_or_dw": -0.011912450973297632,
+          "p_alert_high": 0.94,
+          "p_alert_low": 0.14,
+          "posterior_spike_prob": 0.5452631578947368,
+          "predicted_operating_savings": -0.0014340053982257427,
+          "predicted_voi_vs_random": 0.0013540627166954411,
+          "spike_risk_gap": 0.4278438030560271
+        }
+      ],
+      "max_identity_error": 1.7763568394002505e-15,
+      "mean_shifted_discharge_price_spikes_kwh": 0.030271167681239625,
+      "mean_unspent_normal_kwh": 0.17074317968015051,
+      "mean_unspent_spike_kwh": 0.052564102564102565,
+      "negative_unspent_days": 0,
+      "one_cent_threshold_posterior_p_1c": 2.7852039980951417
+    },
+    {
+      "breakeven_posterior_p_star": 5.81091026478085e-16,
+      "c_0_dollars_per_day": 1.6710788705552686e-18,
+      "capacity_kwh": 5.5,
+      "g_S_dollars_per_day": 0.0028757609297177644,
+      "levels": [
+        {
+          "d_savings_dv_or_dw": 0.0,
+          "d_voi_dv_or_dw": 0.0,
+          "p_alert_high": 0.38,
+          "p_alert_low": 0.38,
+          "posterior_spike_prob": 0.27999999999999997,
+          "predicted_operating_savings": 0.0003059809629219696,
+          "predicted_voi_vs_random": 0.0,
+          "spike_risk_gap": 0.0
+        },
+        {
+          "d_savings_dv_or_dw": 0.0,
+          "d_voi_dv_or_dw": 0.0,
+          "p_alert_high": 0.52,
+          "p_alert_low": 0.32,
+          "posterior_spike_prob": 0.3463157894736842,
+          "predicted_operating_savings": 0.0003784501383508573,
+          "predicted_voi_vs_random": 7.246917542888771e-05,
+          "spike_risk_gap": 0.1069609507640068
+        },
+        {
+          "d_savings_dv_or_dw": 0.0,
+          "d_voi_dv_or_dw": 0.0,
+          "p_alert_high": 0.66,
+          "p_alert_low": 0.26,
+          "posterior_spike_prob": 0.4126315789473684,
+          "predicted_operating_savings": 0.000450919313779745,
+          "predicted_voi_vs_random": 0.00014493835085777542,
+          "spike_risk_gap": 0.2139219015280136
+        },
+        {
+          "d_savings_dv_or_dw": 0.0,
+          "d_voi_dv_or_dw": 0.0,
+          "p_alert_high": 0.8,
+          "p_alert_low": 0.2,
+          "posterior_spike_prob": 0.4789473684210526,
+          "predicted_operating_savings": 0.0005233884892086328,
+          "predicted_voi_vs_random": 0.00021740752628666315,
+          "spike_risk_gap": 0.3208828522920204
+        },
+        {
+          "d_savings_dv_or_dw": 0.0,
+          "d_voi_dv_or_dw": 0.0,
+          "p_alert_high": 0.94,
+          "p_alert_low": 0.14,
+          "posterior_spike_prob": 0.5452631578947368,
+          "predicted_operating_savings": 0.0005958576646375205,
+          "predicted_voi_vs_random": 0.0002898767017155508,
+          "spike_risk_gap": 0.4278438030560271
+        }
+      ],
+      "max_identity_error": 1.7763568394002505e-15,
+      "mean_shifted_discharge_price_spikes_kwh": 0.015135583840619813,
+      "mean_unspent_normal_kwh": 0.0,
+      "mean_unspent_spike_kwh": 0.0,
+      "negative_unspent_days": 0,
+      "one_cent_threshold_posterior_p_1c": 9.150896099095034
+    },
+    {
+      "breakeven_posterior_p_star": -0.0,
+      "c_0_dollars_per_day": -0.0,
+      "capacity_kwh": 6.0,
+      "g_S_dollars_per_day": 0.003559214167127838,
+      "levels": [
+        {
+          "d_savings_dv_or_dw": 0.0,
+          "d_voi_dv_or_dw": 0.0,
+          "p_alert_high": 0.38,
+          "p_alert_low": 0.38,
+          "posterior_spike_prob": 0.27999999999999997,
+          "predicted_operating_savings": 0.00037870038738240186,
+          "predicted_voi_vs_random": 0.0,
+          "spike_risk_gap": 0.0
+        },
+        {
+          "d_savings_dv_or_dw": 0.0,
+          "d_voi_dv_or_dw": 0.0,
+          "p_alert_high": 0.52,
+          "p_alert_low": 0.32,
+          "posterior_spike_prob": 0.3463157894736842,
+          "predicted_operating_savings": 0.00046839258439402345,
+          "predicted_voi_vs_random": 8.969219701162153e-05,
+          "spike_risk_gap": 0.1069609507640068
+        },
+        {
+          "d_savings_dv_or_dw": 0.0,
+          "d_voi_dv_or_dw": 0.0,
+          "p_alert_high": 0.66,
+          "p_alert_low": 0.26,
+          "posterior_spike_prob": 0.4126315789473684,
+          "predicted_operating_savings": 0.000558084781405645,
+          "predicted_voi_vs_random": 0.00017938439402324306,
+          "spike_risk_gap": 0.2139219015280136
+        },
+        {
+          "d_savings_dv_or_dw": 0.0,
+          "d_voi_dv_or_dw": 0.0,
+          "p_alert_high": 0.8,
+          "p_alert_low": 0.2,
+          "posterior_spike_prob": 0.4789473684210526,
+          "predicted_operating_savings": 0.0006477769784172666,
+          "predicted_voi_vs_random": 0.0002690765910348646,
+          "spike_risk_gap": 0.3208828522920204
+        },
+        {
+          "d_savings_dv_or_dw": 0.0,
+          "d_voi_dv_or_dw": 0.0,
+          "p_alert_high": 0.94,
+          "p_alert_low": 0.14,
+          "posterior_spike_prob": 0.5452631578947368,
+          "predicted_operating_savings": 0.0007374691754288879,
+          "predicted_voi_vs_random": 0.000358768788046486,
+          "spike_risk_gap": 0.4278438030560271
+        }
+      ],
+      "max_identity_error": 1.6653345369377348e-16,
+      "mean_shifted_discharge_price_spikes_kwh": 0.018732706142778086,
+      "mean_unspent_normal_kwh": 0.0,
+      "mean_unspent_spike_kwh": 0.0,
+      "negative_unspent_days": 0,
+      "one_cent_threshold_posterior_p_1c": 7.393707778737053
+    }
+  ],
+  "empirical_grid_comparison": {
+    "cells": [
+      {
+        "capacity_kwh": 3.5,
+        "classification": "worthwhile",
+        "diff_cents": 0.09241908594377797,
+        "empirical_savings_cents": 2.342383333333332,
+        "empirical_voi_cents": 0.0,
+        "predicted_savings_cents": 2.4348024192771103,
+        "predicted_voi_cents": 0.0,
+        "spike_risk_gap": 0.0
+      },
+      {
+        "capacity_kwh": 3.5,
+        "classification": "worthwhile",
+        "diff_cents": 0.10801757693808742,
+        "empirical_savings_cents": 3.003333333333332,
+        "empirical_voi_cents": 0.66095,
+        "predicted_savings_cents": 3.1113509102714194,
+        "predicted_voi_cents": 0.6765484909943094,
+        "spike_risk_gap": 0.1069609507640068
+      },
+      {
+        "capacity_kwh": 3.5,
+        "classification": "worthwhile",
+        "diff_cents": 0.12361606793239721,
+        "empirical_savings_cents": 3.664283333333332,
+        "empirical_voi_cents": 1.3219,
+        "predicted_savings_cents": 3.787899401265729,
+        "predicted_voi_cents": 1.3530969819886187,
+        "spike_risk_gap": 0.2139219015280136
+      },
+      {
+        "capacity_kwh": 3.5,
+        "classification": "worthwhile",
+        "diff_cents": 0.1392145589267063,
+        "empirical_savings_cents": 4.3252333333333315,
+        "empirical_voi_cents": 1.9828500000000002,
+        "predicted_savings_cents": 4.464447892260038,
+        "predicted_voi_cents": 2.0296454729829283,
+        "spike_risk_gap": 0.3208828522920204
+      },
+      {
+        "capacity_kwh": 3.5,
+        "classification": "worthwhile",
+        "diff_cents": 0.1548130499210154,
+        "empirical_savings_cents": 4.986183333333331,
+        "empirical_voi_cents": 2.6437999999999997,
+        "predicted_savings_cents": 5.140996383254347,
+        "predicted_voi_cents": 2.7061939639772365,
+        "spike_risk_gap": 0.4278438030560271
+      },
+      {
+        "capacity_kwh": 4.0,
+        "classification": "worthwhile",
+        "diff_cents": 0.052709085943778225,
+        "empirical_savings_cents": 1.3712933333333333,
+        "empirical_voi_cents": 0.0,
+        "predicted_savings_cents": 1.4240024192771115,
+        "predicted_voi_cents": 0.0,
+        "spike_risk_gap": 0.0
+      },
+      {
+        "capacity_kwh": 4.0,
+        "classification": "worthwhile",
+        "diff_cents": 0.06507757693808777,
+        "empirical_savings_cents": 1.7960733333333332,
+        "empirical_voi_cents": 0.42477999999999994,
+        "predicted_savings_cents": 1.861150910271421,
+        "predicted_voi_cents": 0.43714849099430925,
+        "spike_risk_gap": 0.1069609507640068
+      },
+      {
+        "capacity_kwh": 4.0,
+        "classification": "worthwhile",
+        "diff_cents": 0.07744606793239732,
+        "empirical_savings_cents": 2.2208533333333333,
+        "empirical_voi_cents": 0.8495599999999999,
+        "predicted_savings_cents": 2.2982994012657305,
+        "predicted_voi_cents": 0.8742969819886185,
+        "spike_risk_gap": 0.2139219015280136
+      },
+      {
+        "capacity_kwh": 4.0,
+        "classification": "worthwhile",
+        "diff_cents": 0.08981455892670583,
+        "empirical_savings_cents": 2.645633333333333,
+        "empirical_voi_cents": 1.2743399999999998,
+        "predicted_savings_cents": 2.735447892260039,
+        "predicted_voi_cents": 1.311445472982928,
+        "spike_risk_gap": 0.3208828522920204
+      },
+      {
+        "capacity_kwh": 4.0,
+        "classification": "worthwhile",
+        "diff_cents": 0.10218304992101537,
+        "empirical_savings_cents": 3.0704133333333328,
+        "empirical_voi_cents": 1.6991199999999997,
+        "predicted_savings_cents": 3.1725963832543482,
+        "predicted_voi_cents": 1.7485939639772365,
+        "spike_risk_gap": 0.4278438030560271
+      },
+      {
+        "capacity_kwh": 4.5,
+        "classification": "negligible",
+        "diff_cents": 0.02438447055916294,
+        "empirical_savings_cents": 0.5482133333333333,
+        "empirical_voi_cents": 0.0,
+        "predicted_savings_cents": 0.5725978038924963,
+        "predicted_voi_cents": 0.0,
+        "spike_risk_gap": 0.0
+      },
+      {
+        "capacity_kwh": 4.5,
+        "classification": "negligible",
+        "diff_cents": 0.0357445000150107,
+        "empirical_savings_cents": 0.7723533333333334,
+        "empirical_voi_cents": 0.22414000000000012,
+        "predicted_savings_cents": 0.8080978333483442,
+        "predicted_voi_cents": 0.23550002945584772,
+        "spike_risk_gap": 0.1069609507640068
+      },
+      {
+        "capacity_kwh": 4.5,
+        "classification": "inconclusive",
+        "diff_cents": 0.0471045294708582,
+        "empirical_savings_cents": 0.9964933333333336,
+        "empirical_voi_cents": 0.44828000000000023,
+        "predicted_savings_cents": 1.0435978628041918,
+        "predicted_voi_cents": 0.47100005891169544,
+        "spike_risk_gap": 0.2139219015280136
+      },
+      {
+        "capacity_kwh": 4.5,
+        "classification": "worthwhile",
+        "diff_cents": 0.05846455892670587,
+        "empirical_savings_cents": 1.2206333333333337,
+        "empirical_voi_cents": 0.6724200000000004,
+        "predicted_savings_cents": 1.2790978922600396,
+        "predicted_voi_cents": 0.7065000883675432,
+        "spike_risk_gap": 0.3208828522920204
+      },
+      {
+        "capacity_kwh": 4.5,
+        "classification": "worthwhile",
+        "diff_cents": 0.06982458838255337,
+        "empirical_savings_cents": 1.4447733333333335,
+        "empirical_voi_cents": 0.8965600000000002,
+        "predicted_savings_cents": 1.514597921715887,
+        "predicted_voi_cents": 0.9420001178233905,
+        "spike_risk_gap": 0.4278438030560271
+      },
+      {
+        "capacity_kwh": 5.0,
+        "classification": "negligible",
+        "diff_cents": -0.003940144825452258,
+        "empirical_savings_cents": -0.27486666666666604,
+        "empirical_voi_cents": -0.0,
+        "predicted_savings_cents": -0.2788068114921183,
+        "predicted_voi_cents": 0.0,
+        "spike_risk_gap": 0.0
+      },
+      {
+        "capacity_kwh": 5.0,
+        "classification": "negligible",
+        "diff_cents": 0.006411423091933757,
+        "empirical_savings_cents": -0.2513666666666661,
+        "empirical_voi_cents": 0.023499999999999938,
+        "predicted_savings_cents": -0.24495524357473233,
+        "predicted_voi_cents": 0.03385156791738604,
+        "spike_risk_gap": 0.1069609507640068
+      },
+      {
+        "capacity_kwh": 5.0,
+        "classification": "negligible",
+        "diff_cents": 0.01676299100931986,
+        "empirical_savings_cents": -0.22786666666666616,
+        "empirical_voi_cents": 0.046999999999999875,
+        "predicted_savings_cents": -0.21110367565734628,
+        "predicted_voi_cents": 0.06770313583477208,
+        "spike_risk_gap": 0.2139219015280136
+      },
+      {
+        "capacity_kwh": 5.0,
+        "classification": "negligible",
+        "diff_cents": 0.027114558926705896,
+        "empirical_savings_cents": -0.2043666666666662,
+        "empirical_voi_cents": 0.0704999999999998,
+        "predicted_savings_cents": -0.1772521077399603,
+        "predicted_voi_cents": 0.10155470375215812,
+        "spike_risk_gap": 0.3208828522920204
+      },
+      {
+        "capacity_kwh": 5.0,
+        "classification": "negligible",
+        "diff_cents": 0.03746612684409198,
+        "empirical_savings_cents": -0.18086666666666623,
+        "empirical_voi_cents": 0.09399999999999976,
+        "predicted_savings_cents": -0.14340053982257428,
+        "predicted_voi_cents": 0.1354062716695441,
+        "spike_risk_gap": 0.4278438030560271
+      },
+      {
+        "capacity_kwh": 5.5,
+        "classification": "negligible",
+        "diff_cents": 0.0017180962921969911,
+        "empirical_savings_cents": 0.02887999999999997,
+        "empirical_voi_cents": 0.0,
+        "predicted_savings_cents": 0.030598096292196963,
+        "predicted_voi_cents": 0.0,
+        "spike_risk_gap": 0.0
+      },
+      {
+        "capacity_kwh": 5.5,
+        "classification": "negligible",
+        "diff_cents": 0.00592501383508573,
+        "empirical_savings_cents": 0.031920000000000004,
+        "empirical_voi_cents": 0.0030400000000000327,
+        "predicted_savings_cents": 0.03784501383508573,
+        "predicted_voi_cents": 0.0072469175428887716,
+        "spike_risk_gap": 0.1069609507640068
+      },
+      {
+        "capacity_kwh": 5.5,
+        "classification": "negligible",
+        "diff_cents": 0.010131931377974464,
+        "empirical_savings_cents": 0.03496000000000004,
+        "empirical_voi_cents": 0.006080000000000065,
+        "predicted_savings_cents": 0.0450919313779745,
+        "predicted_voi_cents": 0.014493835085777543,
+        "spike_risk_gap": 0.2139219015280136
+      },
+      {
+        "capacity_kwh": 5.5,
+        "classification": "negligible",
+        "diff_cents": 0.01433884892086321,
+        "empirical_savings_cents": 0.03800000000000007,
+        "empirical_voi_cents": 0.0091200000000001,
+        "predicted_savings_cents": 0.052338848920863275,
+        "predicted_voi_cents": 0.021740752628666316,
+        "spike_risk_gap": 0.3208828522920204
+      },
+      {
+        "capacity_kwh": 5.5,
+        "classification": "negligible",
+        "diff_cents": 0.01854576646375195,
+        "empirical_savings_cents": 0.0410400000000001,
+        "empirical_voi_cents": 0.012160000000000129,
+        "predicted_savings_cents": 0.05958576646375205,
+        "predicted_voi_cents": 0.02898767017155508,
+        "spike_risk_gap": 0.4278438030560271
+      },
+      {
+        "capacity_kwh": 6.0,
+        "classification": "negligible",
+        "diff_cents": 0.0017700387382401652,
+        "empirical_savings_cents": 0.03610000000000002,
+        "empirical_voi_cents": 0.0,
+        "predicted_savings_cents": 0.037870038738240186,
+        "predicted_voi_cents": 0.0,
+        "spike_risk_gap": 0.0
+      },
+      {
+        "capacity_kwh": 6.0,
+        "classification": "negligible",
+        "diff_cents": 0.005039258439402326,
+        "empirical_savings_cents": 0.04180000000000002,
+        "empirical_voi_cents": 0.0057000000000000045,
+        "predicted_savings_cents": 0.04683925843940234,
+        "predicted_voi_cents": 0.008969219701162153,
+        "spike_risk_gap": 0.1069609507640068
+      },
+      {
+        "capacity_kwh": 6.0,
+        "classification": "negligible",
+        "diff_cents": 0.008308478140564471,
+        "empirical_savings_cents": 0.04750000000000003,
+        "empirical_voi_cents": 0.011400000000000009,
+        "predicted_savings_cents": 0.0558084781405645,
+        "predicted_voi_cents": 0.017938439402324306,
+        "spike_risk_gap": 0.2139219015280136
+      },
+      {
+        "capacity_kwh": 6.0,
+        "classification": "negligible",
+        "diff_cents": 0.01157769784172663,
+        "empirical_savings_cents": 0.053200000000000025,
+        "empirical_voi_cents": 0.01710000000000001,
+        "predicted_savings_cents": 0.06477769784172666,
+        "predicted_voi_cents": 0.02690765910348646,
+        "spike_risk_gap": 0.3208828522920204
+      },
+      {
+        "capacity_kwh": 6.0,
+        "classification": "negligible",
+        "diff_cents": 0.01484691754288877,
+        "empirical_savings_cents": 0.05890000000000002,
+        "empirical_voi_cents": 0.022800000000000008,
+        "predicted_savings_cents": 0.0737469175428888,
+        "predicted_voi_cents": 0.0358768788046486,
+        "spike_risk_gap": 0.4278438030560271
+      }
+    ],
+    "max_abs_savings_diff_cents": 0.1548130499210154
+  },
+  "parameters": {
+    "base_peak_price": 0.3,
+    "decision_tolerance_tau": 0.01,
+    "eta_d": 0.95,
+    "eta_d_delta_p": 0.285,
+    "marginal_alert_rate": 0.37999999999999995,
+    "mu_base": 0.06499999999999996,
+    "price_spike_delta": 0.3,
+    "terminal_value_v": 0.2,
+    "unconditional_spike_prob_p_S": 0.27999999999999997,
+    "wear_cost_w": 0.02
+  }
+}

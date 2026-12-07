@@ -224,14 +224,36 @@ remaining cells are inconclusive. The band was set before the grid
 evaluation to describe effects in this simulator. It is not a
 break-even or adoption threshold. The map only classifies tested cells.
 
-The [cost-accounting supplement](report/supplement.pdf) reprices
-the same rule trajectories under nine combinations of wear and terminal
-energy values, without retraining or re-optimizing policies. Run
-`python -B -m src.cost_sensitivity` to reproduce
-[`results/cost_sensitivity.json`](results/cost_sensitivity.json), with all
-270 estimates, intervals, and classifications.
+The [supplement](report/supplement.pdf) includes the nine-setting accounting
+sensitivity (Appendix A), the proof and numerical verification of Proposition 1
+(Appendix B), 50-epoch SARSA and 20-epoch Double DQN learning curves and
+matched-initial-SoC RL controls (Appendix C), and the complete MDP/hyperparameter
+specification (Appendix D).
 
-Run all tests from the project root:
+### Theoretical verification, 50-epoch SARSA convergence, and Continuous Double DQN
+
+```powershell
+python -B -m src.reserve_theory --out results
+python -B -m src.sarsa_convergence --out results --jobs 5
+python -B -m src.dqn --out results --jobs 5 --epochs 20 --save-checkpoints
+python -B -m src.capacity_control_rl --out results --jobs 5
+```
+
+- `src/reserve_theory.py` verifies Proposition 1's exact single-day identity
+  (max error $\le 2\times 10^{-15}$ over 9,000 trajectories), breakeven posterior
+  thresholds $p_0^*(C), p_{1\text{c}}^*(C)$, and linear Value-of-Information
+  predictions (`results/reserve_theory.json`).
+- `src/sarsa_convergence.py` extends the five-seed 2×2 tabular SARSA ablation to
+  50 epochs with validation-only selection (`results/sarsa_convergence.json`).
+- `src/dqn.py` trains five seeds of Continuous-Feature Masked Double DQN
+  (requires PyTorch; see `requirements-dqn.txt`) across both battery settings and
+  evaluates on regular test, paired stress, and the frozen 500-day OOD \$0.75/kWh
+  deployment pool without any fallback wrapper (`results/dqn_results.json`).
+- `src/capacity_control_rl.py` compares 50-epoch SARSA and 20-epoch Double DQN at
+  matched initial energy $s_0 = 3.0\text{ kWh}$ (`results/capacity_control_rl.json`).
+
+Run all 43 unit tests from the project root (3 PyTorch tests run when `torch` is
+installed and skip cleanly in stdlib-only environments):
 
 ```powershell
 python -B -m unittest discover -s tests -v
@@ -239,17 +261,18 @@ python -B -m unittest discover -s tests -v
 
 ## Final report and clean reproduction
 
-[Five-page ICML report](report/paper.pdf) · [Standalone Supplement A](report/supplement.pdf) ·
+[Five-page ICML report](report/paper.pdf) · [Standalone Supplement (Appendices A--D)](report/supplement.pdf) ·
 [Combined report and appendix](report/paper_with_appendix.pdf) · [LaTeX source](report/paper.tex)
 
-The main report and Supplement A can be read separately. The combined
-PDF contains the same report followed by Supplement A on a separate page.
+The main report (strictly 5 pages excluding references and team member contributions)
+and Appendices A--D can be read separately or in the combined PDF.
 
 From the repository root, run one command with Python 3.10+ and network
 access to install figure dependencies:
 
 ```text
 python reproduce.py
+python reproduce.py --with-dqn   # also reproduces PyTorch Double DQN & capacity-only RL
 ```
 
 The script creates a fresh virtual environment and results directory,
