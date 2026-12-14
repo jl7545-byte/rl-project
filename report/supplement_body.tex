@@ -248,14 +248,10 @@ All splits and manifests are verified by SHA-256 hashes before training or evalu
 
 \paragraph{Code repository and reproduction.}
 \begingroup\raggedright
-All source code, frozen manifests, unit tests (43 tests), and experiment scripts
-are publicly available at:
-\url{https://github.com/jl7545-byte/rl-project.git}.
-From the repository root, run \verb|python reproduce.py| to rebuild and verify
-all pure-Python stdlib artifacts (including \verb|src.reserve_theory| and
-\verb|src.sarsa_convergence|), or \verb|python reproduce.py --with-dqn| (Python
-3.10+ with PyTorch, \verb|requirements-dqn.txt|) to additionally reproduce the
-5-seed Continuous Double DQN (\verb|results/dqn_results.json|), matched
-capacity-only RL controls (\verb|results/capacity_control_rl.json|), and all
-six PDF figures.\par
+Source code, manifests, and 43 unit tests are available at
+\url{https://github.com/jl7545-byte/rl-project.git}. Run
+\verb|python reproduce.py| for all stdlib artifacts (\verb|src.reserve_theory|,
+\verb|src.sarsa_convergence|), or \verb|python reproduce.py --with-dqn|
+(PyTorch, \verb|requirements-dqn.txt|) to also reproduce 5-seed Double DQN,
+capacity-only RL controls, and all six PDF figures.\par
 \endgroup
