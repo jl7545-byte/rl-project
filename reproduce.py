@@ -48,6 +48,7 @@ def main() -> None:
         run("-B", "-m", "src.sarsa_convergence", "--out", str(output), "--jobs", str(args.jobs))
         if args.with_dqn:
             run("-m", "pip", "install", "-r", "requirements-dqn.txt")
+            run("-B", "-m", "unittest", "tests/test_extensions.py")
             run("-B", "-m", "src.dqn", "--out", str(output), "--jobs", str(args.jobs))
             run("-B", "-m", "src.capacity_control_rl", "--out", str(output), "--jobs", str(args.jobs))
         run("-m", "pip", "install", "-r", "requirements-figures.txt")

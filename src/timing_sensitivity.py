@@ -111,6 +111,7 @@ def main():
         return
     if frozen != json.loads(args.manifest.read_text(encoding="utf-8")):
         parser.error("Timing scenarios do not match the frozen manifest.")
+    args.out.mkdir(parents=True, exist_ok=True)
     _write_json(args.out / "timing_sensitivity.json", {"manifest": frozen, "settings": evaluate(pairs)})
 
 

@@ -147,6 +147,40 @@ the within-band effects at 5–6 kWh. At 4.5 kWh the original alert only
 cleared the band in five settings, so the apparent transition depends
 on accounting. See the [cost-accounting supplement](../report/cost_sensitivity.md).
 
+## Proposition 1 verification, 50-epoch SARSA, and Continuous Double DQN
+
+- **Exact accounting decomposition (`reserve_theory.json`):** Across all 9,000
+  trajectories (1,500 frozen base days × 6 capacities), Proposition 1's exact
+  single-day operating-cost identity holds to max error `2.0e-15` with zero
+  negative-stranding days, and predicts all 30 empirical grid cells within
+  `0.155` cents/day. Closed-form breakeven posteriors are `p0* = 4.1%` (3.5 kWh),
+  `6.4%` (4.0 kWh), `11.9%` (4.5 kWh; `p1c* = 40.0%` bisects the 41.3% middle
+  signal), and `82.6%` (5.0 kWh, where `g_S = $0.0023` drops below
+  `c_0 = $0.0111`).
+- **50-epoch tabular SARSA convergence (`sarsa_convergence.json`):** Extending
+  the 5-seed ablation from 8 to 50 epochs shows 8-epoch tabular SARSA was
+  under-trained. At 3.5 kWh and 50 epochs, shaped SARSA (`λ=0.6`) beats the
+  fixed 3.5 kWh reserve rule on spike-day mean adjusted bill (`-$0.1994 ± $0.012`
+  vs `-$0.1688/day`), normal-day bill (`+$0.0005 ± $0.005` vs `+$0.0039/day`),
+  and all-day operating cost (`$4.8282` vs `$4.8347/day`). Yet it still idles on
+  100% (`320/320` per arm) of unseen `$0.75/kWh` strong-spike decisions.
+- **Continuous-Feature Masked Double DQN (`dqn_results.json`):** Training five
+  seeds of a 31-dim continuous-feature Double DQN (20 epochs, no fallback
+  wrapper) matches the exact offline DP oracle on 500/500 test days at 3.5 kWh
+  for `dqn_reserve_on` (`-$0.2313 ± $0.000/day` spikes, `$0.0000/day` normal,
+  all-day operating cost `$4.8165` vs oracle `$4.8165`) and within `$0.0006/day`
+  for `dqn_reserve_off`, by discovering the zero-stranding `3.0 kWh` reserve
+  target omitted by the rule grid `{1.5, 2.5, 3.5}`. On the frozen 500-day OOD
+  `$0.75/kWh` deployment pool, `dqn_reserve_on` discharges at **840/840 (100.0%)**
+  of triggered decisions at both capacities (`-$0.6254 ± $0.006/day` vs tariff
+  at 3.5 kWh, `-$0.0007 ± $0.001/day` at 6 kWh).
+- **Matched initial-SoC RL control (`capacity_control_rl.json`):** Fixing
+  `s0 = 3.0 kWh` at both 3.5 kWh and 6.0 kWh preserves every RL result: at
+  3.5 kWh (`s0 = 3.0`), 50-epoch shaped SARSA saves `$0.2161 ± $0.022/day` on
+  spikes, and both Double DQN arms match the exact oracle across all five seeds
+  (`-$0.2313 ± $0.000/day` spikes, `$0.0000/day` normal, `-$0.3762 ± $0.000/day`
+  on `$0.75/kWh` strong spikes).
+
 All results are from synthetic conditions and do not estimate real-world dollar savings.
 
 Sources: [summary](summary.json), [per-day outcomes](episodes.csv.gz),
@@ -154,4 +188,7 @@ Sources: [summary](summary.json), [per-day outcomes](episodes.csv.gz),
 [capacity-only results](capacity_control.json) with [per-day outcomes](capacity_control.csv),
 [deployment results](deployment_comparison.json) with [per-day outcomes](deployment_comparison.csv),
 [bootstrap intervals](day_bootstrap.json), [timing sensitivity](timing_sensitivity.json),
-and [reserve-value results](reserve_value.json) with the [condition map](figures/reserve_value.pdf).
+[reserve-value results](reserve_value.json) with [condition map](figures/reserve_value.pdf),
+[Proposition 1 verification](reserve_theory.json), [50-epoch SARSA convergence](sarsa_convergence.json),
+[Continuous Double DQN](dqn_results.json), [matched-SoC RL control](capacity_control_rl.json),
+and [convergence & OOD figure](figures/convergence_and_ood.pdf).
