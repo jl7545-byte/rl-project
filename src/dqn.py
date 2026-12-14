@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import asdict
 from pathlib import Path
@@ -53,6 +54,18 @@ def encode_continuous(obs: Observation, capacity_kwh: float) -> list[float]:
     }[obs.inputs.alert]
     vec[alert_offset] = 1.0
     return vec
+
+
+def _eps_greedy_entropy(n_actions: int, epsilon: float) -> float:
+    """Shannon entropy (nats) of the epsilon-greedy behavior policy over n_actions feasible actions."""
+    if n_actions <= 1:
+        return 0.0
+    p_other = epsilon / n_actions
+    p_greedy = 1.0 - epsilon + p_other
+    h = -p_greedy * math.log(p_greedy) if p_greedy > 0.0 else 0.0
+    if p_other > 0.0:
+        h -= (n_actions - 1) * p_other * math.log(p_other)
+    return h
 
 
 def action_mask(actions: tuple[float, ...]) -> list[bool]:
@@ -264,6 +277,10 @@ def train_dqn(
         order_rng.shuffle(indices)
         total_cost = 0.0
         total_return = 0.0
+        total_loss = 0.0
+        loss_updates = 0
+        total_entropy = 0.0
+        total_env_steps = 0
         online.eval()
 
         for start in range(0, len(indices), rollout_batch):
@@ -285,6 +302,8 @@ def train_dqn(
 
                 chosen_idx = []
                 for g_idx, fa in zip(greedy_idx, feas_list, strict=True):
+                    total_entropy += _eps_greedy_entropy(len(fa), epsilon)
+                    total_env_steps += 1
                     if explore_rng.random() < epsilon:
                         act = fa[int(explore_rng.random() * len(fa))]
                         chosen_idx.append(ACTION_TO_IDX[act])
@@ -345,6 +364,8 @@ def train_dqn(
                         td_target = r_t + (1.0 - d_t) * next_target_q
 
                     loss = F.smooth_l1_loss(q_sa, td_target)
+                    total_loss += float(loss.item())
+                    loss_updates += 1
                     optimizer.zero_grad()
                     loss.backward()
                     nn.utils.clip_grad_norm_(online.parameters(), 5.0)
@@ -370,6 +391,8 @@ def train_dqn(
             "mean_operating_cost": total_cost / len(train_days),
             "mean_learning_return": total_return / len(train_days),
             "validation_score": val_score,
+            "mean_huber_loss": total_loss / max(1, loss_updates),
+            "mean_policy_entropy": total_entropy / max(1, total_env_steps),
         })
 
         if ep_num in milestone_set:
@@ -614,7 +637,10 @@ def _aggregate_setting(seed_jobs: list[dict], battery: BatteryConfig) -> dict:
                 "epoch": ep + 1,
                 "epsilon": seed_jobs[0]["curves"][arm][ep]["epsilon"],
                 "mean_operating_cost": _stat([job["curves"][arm][ep]["mean_operating_cost"] for job in seed_jobs]),
+                "mean_learning_return": _stat([job["curves"][arm][ep]["mean_learning_return"] for job in seed_jobs]),
                 "validation_score": _stat([job["curves"][arm][ep]["validation_score"] for job in seed_jobs]),
+                "mean_huber_loss": _stat([job["curves"][arm][ep]["mean_huber_loss"] for job in seed_jobs]),
+                "mean_policy_entropy": _stat([job["curves"][arm][ep]["mean_policy_entropy"] for job in seed_jobs]),
             }
             for ep in range(n_ep)
         ]

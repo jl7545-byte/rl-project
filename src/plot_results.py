@@ -226,49 +226,71 @@ def _convergence_and_ood(convergence, dqn, deployment, out):
 
 
 def _convergence_appendix(convergence, dqn, out):
-    """Appendix figure: 50-epoch SARSA exploratory cost and 20-epoch DQN validation curves."""
-    fig, axes = plt.subplots(2, 2, figsize=(7.1, 4.4), layout="constrained")
-    for col, (setting, title) in enumerate(SETTINGS):
-        # Top row: 50-epoch SARSA exploratory operating cost
-        ax_top = axes[0, col]
-        for (policy, label), color in zip(GROUPS, COLORS, strict=True):
+    """Appendix figure: Reward, TD Loss, and epsilon-greedy Policy Entropy for SARSA and Double DQN."""
+    fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.15), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.08, h_pad=0.08, wspace=0.06, hspace=0.08)
+
+    sarsa_series = (
+        ("small_battery", "lambda_zero_reserve_off", "3.5 kWh: λ=0, off", "#0072B2", "-"),
+        ("small_battery", "lambda_positive_reserve_on", "3.5 kWh: λ=0.6, on", "#D55E00", "-"),
+        ("main", "lambda_zero_reserve_off", "6 kWh: λ=0, off", "#0072B2", "--"),
+        ("main", "lambda_positive_reserve_on", "6 kWh: λ=0.6, on", "#D55E00", "--"),
+    )
+    sarsa_panels = (
+        ("mean_learning_return", "SARSA: Training Return", "Return vs. idle ($/day)"),
+        ("mean_squared_td_error", "SARSA: Mean Sq. TD Error", "Mean $\\delta_t^2$ (diagnostic)"),
+        ("mean_policy_entropy", "SARSA: Policy Entropy", "Entropy (nats)"),
+    )
+    for col, (metric_key, title, ylabel) in enumerate(sarsa_panels):
+        ax = axes[0, col]
+        for setting, policy, label, color, ls in sarsa_series:
             curve = convergence["settings"][setting]["curves"][policy]
             xs = [p["epoch"] for p in curve]
-            ys = [p["mean_operating_cost"]["mean"] for p in curve]
-            sds = [p["mean_operating_cost"]["sd"] for p in curve]
-            ax_top.plot(xs, ys, color=color, linewidth=1.1, label=label)
-            ax_top.fill_between(
+            ys = [p[metric_key]["mean"] for p in curve]
+            sds = [p[metric_key]["sd"] for p in curve]
+            ax.plot(xs, ys, color=color, linestyle=ls, linewidth=1.15, label=label)
+            ax.fill_between(
+                xs, [y - s for y, s in zip(ys, sds, strict=True)],
+                [y + s for y, s in zip(ys, sds, strict=True)], color=color, alpha=0.10,
+            )
+        ax.axvline(8, color="0.65", linestyle=":", linewidth=0.9)
+        ax.set_title(title, fontsize=9.0)
+        ax.set_xlabel("Epoch", fontsize=8.0)
+        ax.set_ylabel(ylabel, fontsize=8.0)
+        ax.tick_params(labelsize=7.5)
+        if col == 0:
+            ax.legend(frameon=False, fontsize=6.4, loc="lower right")
+
+    dqn_series = (
+        ("small_battery", "dqn_reserve_off", "3.5 kWh: DQN off", "#0072B2", "-"),
+        ("small_battery", "dqn_reserve_on", "3.5 kWh: DQN on", "#009E73", "-"),
+        ("main", "dqn_reserve_off", "6 kWh: DQN off", "#0072B2", "--"),
+        ("main", "dqn_reserve_on", "6 kWh: DQN on", "#009E73", "--"),
+    )
+    dqn_panels = (
+        ("mean_learning_return", "Double DQN: Training Return", "Return vs. idle ($/day)"),
+        ("mean_huber_loss", "Double DQN: Huber Loss", "Mean Huber loss"),
+        ("mean_policy_entropy", "Double DQN: Policy Entropy", "Entropy (nats)"),
+    )
+    for col, (metric_key, title, ylabel) in enumerate(dqn_panels):
+        ax = axes[1, col]
+        for setting, arm, label, color, ls in dqn_series:
+            curve = dqn["settings"][setting]["curves"][arm]
+            xs = [p["epoch"] for p in curve]
+            ys = [p[metric_key]["mean"] for p in curve]
+            sds = [p[metric_key]["sd"] for p in curve]
+            ax.plot(xs, ys, color=color, linestyle=ls, marker=".", markersize=2.5, linewidth=1.15, label=label)
+            ax.fill_between(
                 xs, [y - s for y, s in zip(ys, sds, strict=True)],
                 [y + s for y, s in zip(ys, sds, strict=True)], color=color, alpha=0.12,
             )
-        short = "6 kWh" if setting == "main" else "3.5 kWh"
-        ax_top.axvline(8, color="0.65", linestyle=":", linewidth=0.9)
-        ax_top.set(title=f"SARSA 50-epoch ({short})", xlabel="Epoch")
+        ax.set_title(title, fontsize=9.0)
+        ax.set_xlabel("Epoch", fontsize=8.0)
+        ax.set_ylabel(ylabel, fontsize=8.0)
+        ax.set_xticks([1, 5, 10, 15, 20])
+        ax.tick_params(labelsize=7.5)
         if col == 0:
-            ax_top.set_ylabel("Exploratory op. cost ($/day)")
-        if col == 1:
-            ax_top.legend(frameon=False, fontsize=7.5, loc="upper right")
-
-        # Bottom row: 20-epoch Continuous Double DQN validation score
-        ax_bot = axes[1, col]
-        for arm, label, color in (
-            ("dqn_reserve_off", "DQN reserve off", "#0072B2"),
-            ("dqn_reserve_on", "DQN reserve on", "#009E73"),
-        ):
-            curve = dqn["settings"][setting]["curves"][arm]
-            xs = [p["epoch"] for p in curve]
-            ys = [p["validation_score"]["mean"] for p in curve]
-            sds = [p["validation_score"]["sd"] for p in curve]
-            ax_bot.plot(xs, ys, color=color, marker=".", markersize=3.5, linewidth=1.2, label=label)
-            ax_bot.fill_between(
-                xs, [y - s for y, s in zip(ys, sds, strict=True)],
-                [y + s for y, s in zip(ys, sds, strict=True)], color=color, alpha=0.14,
-            )
-        ax_bot.set(title=f"Double DQN ({short})", xlabel="Epoch", xticks=[1, 5, 10, 15, 20])
-        if col == 0:
-            ax_bot.set_ylabel("Validation op. cost ($/day)")
-        if col == 1:
-            ax_bot.legend(frameon=False, fontsize=7.5, loc="upper right")
+            ax.legend(frameon=False, fontsize=6.4, loc="lower right")
     _save(fig, out / "convergence_appendix.pdf")
 
 

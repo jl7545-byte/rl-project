@@ -158,36 +158,56 @@ Max $|\text{Prop.\ 1} - \text{Empirical}|$ across all 30 cells of Figure~2 is 0.
 
 \section{Additional Diagnostics, Learning Curves, and Capacity-Only RL Control}
 
-Figure~A1 displays the full 50-epoch tabular SARSA exploratory operating-cost
-curves alongside the 20-epoch Continuous Double DQN validation curves across
-both battery settings. Figure~A2 shows the original 8-epoch 2$\times$2 SARSA
+Figure~A1 reports full training diagnostics---centered return (reward vs.\ idle),
+TD loss (mean squared TD error $\mathbb{E}[\delta_t^2]$ as a tabular diagnostic
+for SARSA; Huber loss for Double DQN), and $\epsilon$-greedy behavior-policy
+entropy---across both battery settings. Both TD-loss curves stabilize around
+their exogenous-spike variance floors without divergence, while extended
+training yields diminishing gains on held-out milestones (main Figure~1a).
+Because both algorithms use $\epsilon$-greedy exploration with scheduled linear
+annealing ($0.25\to 0.05$ for SARSA; $0.25\to 0.02$ for DQN), behavior-policy
+entropy decreases largely due to $\epsilon$-decay and is reported alongside
+return, TD loss, and greedy validation/test curves rather than as standalone
+proof of convergence. Figure~A2 shows the original 8-epoch 2$\times$2 SARSA
 normal-mean vs.\ spike-P90 trade-off, and Figure~A3 illustrates the hourly
 dispatch mechanism on the pre-specified first alerted joint-spike test day
 (\texttt{test-0002/standard}).
 
 \begin{center}
-  \includegraphics[width=0.94\textwidth]{convergence_appendix.pdf}
+\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=0.92\textwidth]{convergence_appendix.pdf}
   \parbox{0.96\linewidth}{\smallskip\small\textbf{Figure A1.}
-  Top: 50-epoch tabular SARSA exploratory operating cost (5-seed mean $\pm$ 1 SD;
-  dotted vertical line marks epoch~8). Bottom: 20-epoch Continuous Double DQN
-  validation operating-cost score, showing rapid convergence within 5--15 epochs.}
+  Complete learning diagnostics (5-seed mean $\pm$ 1 SD; solid: 3.5\,kWh,
+  dashed: 6\,kWh). Top: 50-epoch tabular SARSA centered return, mean squared
+  TD error $\mathbb{E}[\delta_t^2]$ (diagnostic), and $\epsilon$-greedy
+  behavior-policy entropy (dotted line marks epoch~8). Bottom: 20-epoch
+  Continuous Double DQN centered return, mean Huber loss, and $\epsilon$-greedy
+  behavior-policy entropy. Entropy decay is directly driven by linear
+  $\epsilon$-annealing and should be interpreted jointly with return, TD loss,
+  and greedy test/validation stability rather than as standalone convergence
+  evidence.}
+\end{minipage}
 \end{center}
 
 \begin{center}
-  \includegraphics[width=0.90\textwidth]{cost_tradeoff.pdf}
+\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=0.84\textwidth]{cost_tradeoff.pdf}
   \parbox{0.96\linewidth}{\smallskip\small\textbf{Figure A2.}
   Original 8-epoch held-out regular test trade-off: normal-day mean and spike-day
   P90 adjusted-bill differences relative to the tariff rule (negative is cheaper).
   Reserve-rule bars show 95\% paired bootstrap intervals; SARSA bars show 1 SD
   across five seeds.}
+\end{minipage}
 \end{center}
 
 \begin{center}
-  \includegraphics[width=0.34\textwidth]{example_trace.pdf}
+\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=0.31\textwidth]{example_trace.pdf}
   \parbox{0.96\linewidth}{\smallskip\small\textbf{Figure A3.}
   Original 3.5\,kWh sensitivity: first correctly alerted joint-spike test day
   (\texttt{test-0002/standard}, seed~11 for 8-epoch SARSA). Shaded region marks
   the alert window (hours 16--17).}
+\end{minipage}
 \end{center}
 
 \begin{center}

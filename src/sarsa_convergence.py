@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import asdict
 from pathlib import Path
@@ -50,6 +51,18 @@ def _metrics(rows: list[dict]) -> dict:
     }
 
 
+def _eps_greedy_entropy(n_actions: int, epsilon: float) -> float:
+    """Shannon entropy (nats) of the epsilon-greedy behavior policy over n_actions feasible actions."""
+    if n_actions <= 1:
+        return 0.0
+    p_other = epsilon / n_actions
+    p_greedy = 1.0 - epsilon + p_other
+    h = -p_greedy * math.log(p_greedy) if p_greedy > 0.0 else 0.0
+    if p_other > 0.0:
+        h -= (n_actions - 1) * p_other * math.log(p_other)
+    return h
+
+
 def _train_with_snapshots(
     train_days: tuple[Scenario, ...],
     val_days: tuple[Scenario, ...],
@@ -78,10 +91,15 @@ def _train_with_snapshots(
         order_rng.shuffle(indices)
         total_cost = 0.0
         total_return = 0.0
+        total_sq_td_error = 0.0
+        total_entropy = 0.0
+        total_steps = 0
 
         def choose(obs: Observation):
+            nonlocal total_entropy
             state = encode(obs)
             actions = env.feasible_actions()
+            total_entropy += _eps_greedy_entropy(len(actions), epsilon)
             explore, index = explore_rng.random(), explore_rng.random()
             action = actions[int(index * len(actions))] if explore < epsilon else agent.greedy_action(state, actions)
             return state, action
@@ -95,6 +113,9 @@ def _train_with_snapshots(
                 reward = step.reward + obs.inputs.load_kwh * obs.inputs.price_per_kwh - reserve.penalty(step)
                 total_return += reward
                 following = choose(step.observation) if step.observation is not None else None
+                td_error = reward + (agent.q.get(following, 0.0) if following is not None else 0.0) - agent.q.get(current, 0.0)
+                total_sq_td_error += td_error * td_error
+                total_steps += 1
                 agent.update(current, reward, following)
                 if following is None:
                     break
@@ -107,6 +128,8 @@ def _train_with_snapshots(
             "epsilon": epsilon,
             "mean_operating_cost": total_cost / len(train_days),
             "mean_learning_return": total_return / len(train_days),
+            "mean_squared_td_error": total_sq_td_error / max(1, total_steps),
+            "mean_policy_entropy": total_entropy / max(1, total_steps),
         })
 
         if ep_num in milestone_set:
@@ -307,6 +330,15 @@ def _aggregate_setting(seed_jobs: list[dict], battery: BatteryConfig) -> dict:
                 "epsilon": seed_jobs[0]["arms"][name]["curve"][ep]["epsilon"],
                 "mean_operating_cost": _stat(
                     [job["arms"][name]["curve"][ep]["mean_operating_cost"] for job in seed_jobs]
+                ),
+                "mean_learning_return": _stat(
+                    [job["arms"][name]["curve"][ep]["mean_learning_return"] for job in seed_jobs]
+                ),
+                "mean_squared_td_error": _stat(
+                    [job["arms"][name]["curve"][ep]["mean_squared_td_error"] for job in seed_jobs]
+                ),
+                "mean_policy_entropy": _stat(
+                    [job["arms"][name]["curve"][ep]["mean_policy_entropy"] for job in seed_jobs]
                 ),
             }
             for ep in range(n_eps)

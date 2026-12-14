@@ -49,7 +49,7 @@ masking. First, we prove an exact single-day operating-cost decomposition
 closed-form breakeven posterior $p_\tau^*(C)$ and a linear Value-of-Information
 law that matches all 30 cells of a capacity-by-signal grid within
 0.16\,cents/day. Second, extending tabular SARSA from 8 to 50 epochs shows
-the original 8-epoch shortfall was under-training---converged shaped SARSA
+the original 8-epoch shortfall was under-training---50-epoch shaped SARSA
 beats the fixed 3.5\,kWh reserve rule ($-\$0.199$ vs.\ $-\$0.169$/day on
 spikes)---yet still idles at 100\% of unseen \$0.75/kWh prices. Third,
 continuous-feature Double DQN discovers the zero-stranding 3.0\,kWh reserve
@@ -344,8 +344,10 @@ at $+\$0.0039$/day normal cost (all-day saving \$0.0410/day, CI
 \$0.030--\$0.053; price-only \$0.252, load-only \$0, joint \$0.309; true
 alert \$0.231, false alarm $-\$0.015$, missed alert \$0). At 8 epochs,
 traces speed early learning yet the best SARSA ($-\$0.1203$/day) trails
-the rule. Figure~\ref{fig:conv_ood}(a) shows epoch~8 is far from
-converged: by epoch~50, \emph{both} shaped SARSA arms beat the reserve
+the rule. Figure~\ref{fig:conv_ood}(a) shows steep improvement beyond epoch~8 with
+diminishing gains as curves stabilize toward epoch~50 (full return, TD-loss,
+and $\epsilon$-greedy entropy diagnostics appear in Supplement~C): by
+epoch~50, \emph{both} shaped SARSA arms beat the reserve
 rule on spikes ($-\$0.1994$, $-\$0.1921$/day), and $\lambda=0$ shaped
 SARSA beats it on all-day operating cost (\$4.8282 vs.\ \$4.8347) and bill
 (\$4.7180 vs.\ \$4.7256). Traces accelerate early learning rather than

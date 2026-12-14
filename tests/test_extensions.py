@@ -51,6 +51,8 @@ class SarsaConvergenceTests(unittest.TestCase):
         self.assertEqual(len(snaps), 2)
         for p1, p2 in zip(orig_curve, snap_curve, strict=True):
             self.assertAlmostEqual(p1.mean_operating_cost, p2["mean_operating_cost"], places=12)
+            self.assertGreaterEqual(p2["mean_squared_td_error"], 0.0)
+            self.assertGreaterEqual(p2["mean_policy_entropy"], 0.0)
 
 
 @unittest.skipUnless(HAS_TORCH, "PyTorch is required for Continuous Double DQN tests.")
@@ -86,6 +88,8 @@ class ContinuousDQNTests(unittest.TestCase):
             seed=11, epochs=1, battery=battery, batch_size=16, rollout_batch=20, updates_per_rollout=2,
         )
         self.assertEqual(len(curve), 1)
+        self.assertGreaterEqual(curve[0]["mean_huber_loss"], 0.0)
+        self.assertGreaterEqual(curve[0]["mean_policy_entropy"], 0.0)
         env = BatteryEnv(battery)
         obs = env.reset(val_days[0].hours)
         while obs is not None:
