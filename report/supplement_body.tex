@@ -183,7 +183,7 @@ dispatch mechanism on the pre-specified first alerted joint-spike test day
 \end{center}
 
 \begin{center}
-  \includegraphics[width=0.43\textwidth]{example_trace.pdf}
+  \includegraphics[width=0.34\textwidth]{example_trace.pdf}
   \parbox{0.96\linewidth}{\smallskip\small\textbf{Figure A3.}
   Original 3.5\,kWh sensitivity: first correctly alerted joint-spike test day
   (\texttt{test-0002/standard}, seed~11 for 8-epoch SARSA). Shaded region marks
@@ -218,6 +218,7 @@ retain their full small-battery advantage (with both DQN arms matching the exact
 with zero seed variance).}
 \end{center}
 
+\vspace{-4pt}
 \section{Complete MDP Specification, Hyperparameters, and Reproduction}
 
 \begin{center}
@@ -231,7 +232,7 @@ Battery physics & $C\in\{6.0, 3.5\}$\,kWh, $s_0\in\{3.0, 1.5\}$\,kWh, power limi
 Action set $\mathcal{A}$ & $\{-2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0\}$\,kWh (stored-energy delta); idle always feasible \\
 Accounting & Terminal value $v=\$0.20$/kWh; linear wear proxy $w=\$0.02$/kWh; discount $\gamma=1.0$ \\
 Base tariff (\$/kWh) & $0.12$ (hours 0--6), $0.20$ (7--15), $0.30$ (16--20), $0.20$ (21--23) \\
-Base load (kWh, 0--23) & $(0.5,0.4,0.4,0.4,0.5,0.6,0.8,1.2,1.1,0.8,0.7,0.7,0.9,0.8,0.8,0.9,1.3,1.6,2.0,1.8,1.4,1.1,0.8,0.6)$ \\
+Base load (kWh, 0--23) & (0.5, 0.4, 0.4, 0.4, 0.5, 0.6, 0.8, 1.2, 1.1, 0.8, 0.7, 0.7, 0.9, 0.8, 0.8, 0.9, 1.3, 1.6, 2.0, 1.8, 1.4, 1.1, 0.8, 0.6) \\
 Risk / alert / spikes & $\Pr(H{=}1)=0.30$; $\Pr(A|H)=0.80/0.20$ (hours 16--17); $\Pr(S|H)=0.70/0.10$ (hours 18--19: $+\$0.30$, $+1$\,kWh) \\
 Frozen data splits & Train: 1,200 (seed 101); Val: 300 (202); Test: 500 (303); Stress: $200\times 3$ (404); Deployment: $500\times 2$ (505) \\
 Tabular SARSA($\lambda$) & Price bins $(0.15,0.25,0.45,0.65)$; load bins $(0.475,0.95,1.90,2.85)$; SoC 0.5\,kWh grid; $\alpha\in\{0.08,0.16\}$, $\lambda\in\{0,0.6\}$, $(s_{\min},\beta)\in\{(2.5,0.04),(3.5,0.10)\}$, $\epsilon: 0.25\to 0.05$ over 8 or 50 epochs \\
