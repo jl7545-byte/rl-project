@@ -159,11 +159,12 @@ on accounting. See the [cost-accounting supplement](../report/cost_sensitivity.m
   `c_0 = $0.0111`).
 - **50-epoch tabular SARSA convergence (`sarsa_convergence.json`):** Extending
   the 5-seed ablation from 8 to 50 epochs shows 8-epoch tabular SARSA was
-  under-trained. At 3.5 kWh and 50 epochs, shaped SARSA (`λ=0.6`) beats the
-  fixed 3.5 kWh reserve rule on spike-day mean adjusted bill (`-$0.1994 ± $0.012`
-  vs `-$0.1688/day`), normal-day bill (`+$0.0005 ± $0.005` vs `+$0.0039/day`),
-  and all-day operating cost (`$4.8282` vs `$4.8347/day`). Yet it still idles on
-  100% (`320/320` per arm) of unseen `$0.75/kWh` strong-spike decisions.
+  under-trained. At 3.5 kWh and 50 epochs, both shaped SARSA arms beat the
+  fixed 3.5 kWh reserve rule (`-$0.1688/day`) on spike-day mean adjusted bill:
+  `λ=0` shaped SARSA achieves `-$0.1994 ± $0.029/day` (`+$0.0044 ± $0.005/day`
+  normal, all-day operating cost `$4.8282` vs `$4.8347/day`), and `λ=0.6` shaped
+  SARSA achieves `-$0.1921 ± $0.031/day`. Yet all arms still idle on 100%
+  (`320/320` per arm) of unseen `$0.75/kWh` strong-spike decisions.
 - **Continuous-Feature Masked Double DQN (`dqn_results.json`):** Training five
   seeds of a 31-dim continuous-feature Double DQN (20 epochs, no fallback
   wrapper) matches the exact offline DP oracle on 500/500 test days at 3.5 kWh
@@ -171,15 +172,16 @@ on accounting. See the [cost-accounting supplement](../report/cost_sensitivity.m
   all-day operating cost `$4.8165` vs oracle `$4.8165`) and within `$0.0006/day`
   for `dqn_reserve_off`, by discovering the zero-stranding `3.0 kWh` reserve
   target omitted by the rule grid `{1.5, 2.5, 3.5}`. On the frozen 500-day OOD
-  `$0.75/kWh` deployment pool, `dqn_reserve_on` discharges at **840/840 (100.0%)**
-  of triggered decisions at both capacities (`-$0.6254 ± $0.006/day` vs tariff
-  at 3.5 kWh, `-$0.0007 ± $0.001/day` at 6 kWh).
+  `$0.75/kWh` deployment pool, both DQN arms discharge at **840/840 (100.0%)**
+  of triggered decisions at both capacities (`dqn_reserve_on`: `-$0.5954 ± $0.000/day`
+  vs tariff at 3.5 kWh and `-$0.0098 ± $0.015/day` at 6 kWh; `dqn_reserve_off`:
+  `-$0.5945 ± $0.002/day` at 3.5 kWh and `-$0.0153 ± $0.014/day` at 6 kWh).
 - **Matched initial-SoC RL control (`capacity_control_rl.json`):** Fixing
   `s0 = 3.0 kWh` at both 3.5 kWh and 6.0 kWh preserves every RL result: at
-  3.5 kWh (`s0 = 3.0`), 50-epoch shaped SARSA saves `$0.2161 ± $0.022/day` on
-  spikes, and both Double DQN arms match the exact oracle across all five seeds
-  (`-$0.2313 ± $0.000/day` spikes, `$0.0000/day` normal, `-$0.3762 ± $0.000/day`
-  on `$0.75/kWh` strong spikes).
+  3.5 kWh (`s0 = 3.0`), 50-epoch `λ=0` shaped SARSA saves `$0.2161 ± $0.022/day`
+  on spikes (`λ=0.6` shaped: `$0.2007 ± $0.025/day`), and both Double DQN arms
+  match the exact oracle across all five seeds (`-$0.2313 ± $0.000/day` spikes,
+  `$0.0000/day` normal, `-$0.3762 ± $0.000/day` on `$0.75/kWh` strong spikes).
 
 All results are from synthetic conditions and do not estimate real-world dollar savings.
 
